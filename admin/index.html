@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var loc = window.location;
+      var p = loc.pathname;
+      var s = loc.search === "?" ? "" : loc.search;
+      if (!p.endsWith("/") && !p.endsWith(".html")) {
+        loc.replace(p + "/" + s + loc.hash);
+        return;
+      }
+      if (loc.search === "?") {
+        window.history.replaceState(null, "", p + loc.hash);
+      }
+    })();
+  </script>
+  <meta name="theme-color" content="#070809" />
+  <title>Panel Admin — UNJUK KABISA VOL 2</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <div class="stage">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="../index.html" class="brand-mini" aria-label="Beranda Unjuk Kabisa Vol 2">
+          <img
+            src="https://res.cloudinary.com/dktwbdl1t/image/upload/c_crop,g_north_west,h_291,w_889,x_191,y_397/LOGO_KABISA_KREASI_WHITE_PNG_ohhj8l_po3wit.avif"
+            alt="Kabisa Kreasi Nusantara"
+            class="brand-mini__img"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+
+        <div class="admin-topbar-actions">
+          <span class="admin-badge">ADMIN</span>
+          <button type="button" id="refreshAllBtn" class="nav-pill is-hidden">MUAT ULANG</button>
+          <button type="button" id="logoutBtn" class="nav-pill is-hidden">KELUAR</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <!-- Layar Login Admin -->
+        <section id="loginSection" class="admin-login-card" aria-labelledby="loginTitle">
+          <span class="payment-card__badge">AKSES PANITIA</span>
+          <h1 id="loginTitle" class="order-header__title">MASUK PANEL ADMIN</h1>
+          <p class="order-header__desc">
+            Masukkan <strong>ADMIN_KEY</strong> yang tersimpan di Script Properties Google Apps Script.
+          </p>
+
+          <form id="loginForm" class="order-form" novalidate>
+            <div class="form-group">
+              <label for="adminKeyInput" class="form-label">Admin Key <span class="req">*</span></label>
+              <div class="key-input-wrap">
+                <input
+                  type="password"
+                  id="adminKeyInput"
+                  class="form-input"
+                  placeholder="Masukkan ADMIN_KEY"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" id="toggleKeyBtn" class="btn-copy">LIHAT</button>
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="rememberSession" checked />
+              <span>Simpan di sesi browser ini (otomatis terhapus saat tab ditutup)</span>
+            </label>
+
+            <div id="loginError" class="alert-box alert-box--danger is-hidden" role="alert"></div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn btn--primary">
+              <span>MASUK DASHBOARD</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Dashboard Admin -->
+        <section id="dashboardSection" class="is-hidden" aria-label="Dashboard Admin">
+          <!-- Navigasi Tab -->
+          <nav class="admin-tabs" role="tablist" aria-label="Menu Admin">
+            <button type="button" class="admin-tab is-active" data-tab="orders" role="tab" aria-selected="true">
+              PESANAN
+            </button>
+            <button type="button" class="admin-tab" data-tab="stats" role="tab" aria-selected="false">
+              STATISTIK
+            </button>
+            <button type="button" class="admin-tab" data-tab="settings" role="tab" aria-selected="false">
+              ATURAN
+            </button>
+            <button type="button" class="admin-tab" data-tab="security" role="tab" aria-selected="false">
+              KUNCI &amp; PIN
+            </button>
+          </nav>
+
+          <!-- Feedback Global -->
+          <div id="globalToast" class="admin-toast is-hidden" role="status" aria-live="polite"></div>
+
+          <!-- TAB 1: VERIFIKASI PESANAN -->
+          <div id="tab-orders" class="admin-panel">
+            <div class="admin-toolbar">
+              <input
+                type="search"
+                id="orderSearch"
+                class="form-input"
+                placeholder="Cari nama, WA, pengirim, atau kode..."
+              />
+              <div class="filter-chips" role="group" aria-label="Filter status pesanan">
+                <button type="button" class="filter-chip is-active" data-status="ALL">SEMUA</button>
+                <button type="button" class="filter-chip" data-status="PENDING">PENDING</button>
+                <button type="button" class="filter-chip" data-status="VALID">VALID</button>
+                <button type="button" class="filter-chip" data-status="REJECTED">DITOLAK</button>
+              </div>
+            </div>
+
+            <p id="ordersCountInfo" class="admin-count-info">Memuat data...</p>
+            <div id="ordersList" class="orders-list"></div>
+          </div>
+
+          <!-- TAB 2: STATISTIK -->
+          <div id="tab-stats" class="admin-panel is-hidden">
+            <div class="stats-header">
+              <h2 class="section-header__title">RINGKASAN PENJUALAN &amp; GERBANG</h2>
+              <button type="button" id="refreshStatsBtn" class="btn-copy">PERBARUI</button>
+            </div>
+
+            <div id="statsGrid" class="info-grid"></div>
+
+            <div class="admin-subcard">
+              <h3 class="admin-subcard__title">SCAN PER JENDELA GERBANG</h3>
+              <div id="windowStatsList" class="window-stats-list"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SETTINGS & JENDELA CONFIG -->
+          <div id="tab-settings" class="admin-panel is-hidden">
+            <form id="settingsForm" class="order-form">
+              <div class="admin-subcard">
+                <h2 class="admin-subcard__title">PENGATURAN ACARA (SETTINGS)</h2>
+
+                <div class="settings-grid">
+                  <div class="form-group">
+                    <label for="setEventName" class="form-label">Nama Acara (event_name)</label>
+                    <input type="text" id="setEventName" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setEventDate" class="form-label">Tanggal &amp; Jam (event_date)</label>
+                    <input type="text" id="setEventDate" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setVenue" class="form-label">Lokasi (venue)</label>
+                    <input type="text" id="setVenue" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setHarga" class="form-label">Harga Tiket (harga_tiket)</label>
+                    <input type="number" id="setHarga" class="form-input" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setKuota" class="form-label">Kuota Total (kuota_total)</label>
+                    <input type="number" id="setKuota" class="form-input" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setMaksTx" class="form-label">Maks per Transaksi (maks_per_transaksi)</label>
+                    <input type="number" id="setMaksTx" class="form-input" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setPenjualanBuka" class="form-label">Penjualan Buka (penjualan_buka)</label>
+                    <select id="setPenjualanBuka" class="form-input">
+                      <option value="TRUE">TRUE (Dibuka)</option>
+                      <option value="FALSE">FALSE (Ditutup)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setPenjualanTutup" class="form-label">Tutup Otomatis ISO (penjualan_tutup_iso)</label>
+                    <input type="text" id="setPenjualanTutup" class="form-input" placeholder="2026-12-31T23:59:00+07:00" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setKodeUnik" class="form-label">Kode Unik Aktif (kode_unik_aktif)</label>
+                    <select id="setKodeUnik" class="form-input">
+                      <option value="FALSE">FALSE (Nonaktif)</option>
+                      <option value="TRUE">TRUE (Aktif)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setWaPanitia" class="form-label">WA Panitia (wa_panitia)</label>
+                    <input type="text" id="setWaPanitia" class="form-input" placeholder="08xxxxxxxxxx" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="setInstruksi" class="form-label">Instruksi Bayar (instruksi_bayar)</label>
+                  <input type="text" id="setInstruksi" class="form-input" />
+                </div>
+
+                <div class="form-group">
+                  <label for="setTicketDesign" class="form-label">URL Desain Tiket (ticket_design_url)</label>
+                  <input type="text" id="setTicketDesign" class="form-input" />
+                </div>
+
+                <button type="submit" id="saveSettingsBtn" class="btn btn--primary">
+                  <span>SIMPAN SETTINGS</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Jendela Gerbang CONFIG -->
+            <div class="admin-subcard">
+              <div class="stats-header">
+                <h2 class="admin-subcard__title">JENDELA GERBANG (CONFIG +07:00)</h2>
+                <button type="button" id="addWindowBtn" class="btn-copy">+ TAMBAH</button>
+              </div>
+              <p class="form-hint">
+                Format waktu ISO wajib menyertakan zona <code>+07:00</code> (contoh: <code>2026-12-20T14:00:00+07:00</code>). Kuota tiap tiket direset per jendela.
+              </p>
+
+              <div id="windowsList" class="windows-list"></div>
+
+              <button type="button" id="saveWindowsBtn" class="btn btn--primary">
+                <span>SIMPAN JENDELA GERBANG</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 4: KEAMANAN (SET PIN & ROTATE KEY) -->
+          <div id="tab-security" class="admin-panel is-hidden">
+            <div class="admin-subcard">
+              <h2 class="admin-subcard__title">ATUR PIN SCANNER</h2>
+              <p class="form-hint" id="pinStatusText">Status PIN: -</p>
+              <form id="pinForm" class="order-form">
+                <div class="form-group">
+                  <label for="newPinInput" class="form-label">PIN Baru (4–8 digit angka)</label>
+                  <input
+                    type="password"
+                    id="newPinInput"
+                    class="form-input"
+                    inputmode="numeric"
+                    minlength="4"
+                    maxlength="8"
+                    placeholder="Contoh: 2408"
+                    required
+                  />
+                </div>
+                <button type="submit" id="savePinBtn" class="btn btn--primary">
+                  <span>SIMPAN PIN SCANNER</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="admin-subcard">
+              <h2 class="admin-subcard__title">ROTASI KUNCI AKSES (SCRIPT PROPERTIES)</h2>
+              <p class="form-hint">
+                Membuat kunci acak baru secara otomatis di server Apps Script. Setelah rotasi, perangkat scanner atau sesi admin harus memakai kunci baru.
+              </p>
+
+              <div class="rotate-actions">
+                <button type="button" id="rotateScannerKeyBtn" class="btn btn--secondary">
+                  ROTASI SCANNER_KEY
+                </button>
+                <button type="button" id="rotateAdminKeyBtn" class="btn btn--secondary btn--warn">
+                  ROTASI ADMIN_KEY
+                </button>
+              </div>
+
+              <div id="rotatedKeyBox" class="rotated-key-box is-hidden" aria-live="polite">
+                <span id="rotatedKeyLabel" class="payment-card__badge">KUNCI BARU</span>
+                <div class="bank-box">
+                  <strong id="rotatedKeyValue" class="mono-wrap">-</strong>
+                  <button type="button" id="copyRotatedKeyBtn" class="btn-copy">SALIN</button>
+                </div>
+                <p class="form-hint">Simpan kunci ini sekarang; kunci tidak ditampilkan ulang setelah halaman ditutup.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/logic.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

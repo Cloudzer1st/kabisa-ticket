@@ -1,0 +1,2 @@
+// Isi dengan URL Web App Google Apps Script setelah deploy (contoh: https://script.google.com/macros/s/XXXX/exec)
+const API_URL = "https://script.google.com/macros/s/AKfycbz-yAjFC1jl-juPqEWXSKyvgJOwsFNHxeHYjq9BM-1I5BgI-KjisJQb4yMUN-O9DtdPtg/exec";

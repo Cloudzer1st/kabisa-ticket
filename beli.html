@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070809" />
+  <title>Pesan Tiket — UNJUK KABISA VOL 2</title>
+  <meta
+    name="description"
+    content="Formulir pemesanan tiket dan unggah bukti pembayaran UNJUK KABISA VOL 2 — Pulau Nusantara."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Kanvas Partikel Ambient Hijau Nusantara -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <div class="stage">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="index.html" class="brand-mini" aria-label="Kembali ke Beranda">
+          <img
+            src="https://res.cloudinary.com/dktwbdl1t/image/upload/c_crop,g_north_west,h_291,w_889,x_191,y_397/LOGO_KABISA_KREASI_WHITE_PNG_ohhj8l_po3wit.avif"
+            alt="Kabisa Kreasi Nusantara"
+            class="brand-mini__img"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+
+        <div class="topbar__actions">
+          <a href="index.html" class="nav-pill">← BERANDA</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="order-main">
+      <div class="container">
+        <!-- Header Halaman -->
+        <div class="order-header">
+          <div class="section-header__kicker">
+            <span class="kv-slices" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span id="orderEventName">UNJUK KABISA VOL 2</span>
+          </div>
+          <h1 class="order-header__title">FORMULIR PEMESANAN TIKET</h1>
+          <p class="order-header__desc">
+            Isi data diri dengan benar, lakukan transfer sesuai rincian, lalu unggah foto bukti pembayaran.
+          </p>
+        </div>
+
+        <!-- Banner Tutup Penjualan (jika ditutup) -->
+        <div id="closedBanner" class="alert-box alert-box--danger is-hidden" role="alert">
+          <strong>Pemesanan Ditutup</strong>
+          <p id="closedBannerText">Pendaftaran tiket saat ini sedang ditutup oleh panitia.</p>
+          <a href="index.html" class="btn btn--secondary">Kembali ke Beranda</a>
+        </div>
+
+        <!-- Kartu Rekening & Peringatan Penting -->
+        <section id="paymentInfoCard" class="payment-card" aria-labelledby="paymentHeading">
+          <div class="payment-card__head">
+            <span class="payment-card__badge">REKENING RESMI PANITIA</span>
+            <h2 id="paymentHeading" class="payment-card__title">TUJUAN TRANSFER PEMBAYARAN</h2>
+          </div>
+
+          <div class="bank-box">
+            <div class="bank-box__info">
+              <span class="bank-box__bank">BANK BCA</span>
+              <strong id="rekNumber" class="bank-box__number">7751089833</strong>
+              <span class="bank-box__owner">a.n. <strong>Vemmi Mariani</strong></span>
+            </div>
+            <button type="button" id="copyRekBtn" class="btn-copy">
+              SALIN NO. REK
+            </button>
+          </div>
+
+          <div class="notice-box" role="note">
+            <span class="notice-box__icon" aria-hidden="true">!</span>
+            <p class="notice-box__text">
+              <strong>Cek email dan simpan bukti pengisian form sebagai syarat penukaran tiket fisik!</strong>
+            </p>
+          </div>
+
+          <p id="extraInstruction" class="payment-card__note is-hidden"></p>
+        </section>
+
+        <!-- Form Pemesanan -->
+        <form id="orderForm" class="order-form" novalidate>
+          <div class="form-group">
+            <label for="nama" class="form-label">Nama Lengkap <span class="req">*</span></label>
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              class="form-input"
+              placeholder="Masukkan nama lengkap sesuai KTP/identitas"
+              autocomplete="name"
+              required
+            />
+            <span id="errNama" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp" class="form-label">No Ponsel (WA) <span class="req">*</span></label>
+            <input
+              type="tel"
+              id="whatsapp"
+              name="whatsapp"
+              class="form-input"
+              inputmode="tel"
+              placeholder="Contoh: 081234567890"
+              autocomplete="tel"
+              required
+            />
+            <span class="form-hint">Gunakan nomor WhatsApp aktif untuk konfirmasi &amp; pengiriman link tiket.</span>
+            <span id="errWhatsapp" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="jumlah" class="form-label">Jumlah Tiket <span class="req">*</span></label>
+            <div class="qty-row">
+              <button type="button" id="qtyMinus" class="qty-btn" aria-label="Kurangi jumlah tiket">−</button>
+              <input
+                type="number"
+                id="jumlah"
+                name="jumlah"
+                class="form-input qty-input"
+                min="1"
+                max="5"
+                value="1"
+                inputmode="numeric"
+                required
+              />
+              <button type="button" id="qtyPlus" class="qty-btn" aria-label="Tambah jumlah tiket">+</button>
+            </div>
+            <span id="qtyHint" class="form-hint">Maksimal 5 tiket per transaksi.</span>
+            <span id="errJumlah" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <!-- Ringkasan Nominal -->
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Harga Satuan</span>
+              <strong id="summaryUnitPrice">-</strong>
+            </div>
+            <div id="summaryUniqueRow" class="summary-row is-hidden">
+              <span>Kode Unik Transfer</span>
+              <strong id="summaryUniqueCode">Otomatis saat kirim</strong>
+            </div>
+            <div class="summary-row summary-row--total">
+              <span>Estimasi Total Bayar</span>
+              <strong id="summaryTotal">-</strong>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="namaPengirim" class="form-label">
+              Rekening Transfer Atas Nama <span class="req">*</span>
+            </label>
+            <input
+              type="text"
+              id="namaPengirim"
+              name="nama_pengirim"
+              class="form-input"
+              placeholder="Nama pemilik rekening yang melakukan transfer"
+              required
+            />
+            <span class="form-hint">Cantumkan nama pengirim sesuai mutasi rekening agar verifikasi lebih cepat.</span>
+            <span id="errNamaPengirim" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="buktiFile" class="form-label">
+              Bukti Pembayaran (Upload Foto) <span class="req">*</span>
+            </label>
+
+            <label for="buktiFile" id="uploadDropzone" class="upload-box">
+              <input
+                type="file"
+                id="buktiFile"
+                name="bukti"
+                class="upload-box__input"
+                accept="image/*"
+                required
+              />
+              <span class="upload-box__title">PILIH / UNGGAH FOTO BUKTI TRANSFER</span>
+              <span class="upload-box__sub">Format JPG, PNG, atau WEBP (otomatis dikompres agar cepat)</span>
+            </label>
+
+            <div id="previewWrap" class="preview-wrap is-hidden">
+              <img id="buktiPreview" class="preview-wrap__img" alt="Pratinjau foto bukti pembayaran" />
+              <div class="preview-wrap__meta">
+                <span id="buktiFileName">bukti.jpg</span>
+                <button type="button" id="resetFileBtn" class="btn-text-danger">Ganti Foto</button>
+              </div>
+            </div>
+
+            <span id="errBukti" class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div id="submitErrorBox" class="alert-box alert-box--danger is-hidden" role="alert"></div>
+
+          <button type="submit" id="submitBtn" class="btn btn--primary">
+            <span id="submitBtnText">KIRIM PEMESANAN &amp; BUKTI BAYAR</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 5h12v12h-3V10.12L6.41 19.71 4.29 17.59 13.88 8H7V5z" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Bukti Pengisian Form Setelah Berhasil Submit -->
+        <section id="successCard" class="receipt-card is-hidden" aria-live="polite">
+          <div class="receipt-card__head">
+            <span class="status-pill status-pill--open">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              <span>TERKIRIM · STATUS PENDING</span>
+            </span>
+            <h2 class="receipt-card__title">BUKTI PENGISIAN FORM</h2>
+            <p class="receipt-card__sub">
+              Simpan / screenshot bukti ini dan cek email secara berkala sebagai syarat penukaran tiket fisik!
+            </p>
+          </div>
+
+          <dl class="receipt-list">
+            <div class="receipt-row">
+              <dt>Kode Tiket (UUID)</dt>
+              <dd id="resUuid" class="mono">-</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>Nama Lengkap</dt>
+              <dd id="resNama">-</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>No Ponsel (WA)</dt>
+              <dd id="resWa">-</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>Jumlah Tiket</dt>
+              <dd id="resJumlah">-</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>Rekening Atas Nama</dt>
+              <dd id="resPengirim">-</dd>
+            </div>
+            <div class="receipt-row receipt-row--highlight">
+              <dt>Total Tercatat</dt>
+              <dd id="resTotal">-</dd>
+            </div>
+          </dl>
+
+          <div class="receipt-actions">
+            <a id="openTicketLink" href="tiket.html" class="btn btn--primary">
+              <span>BUKA HALAMAN TIKET SAYA</span>
+            </a>
+            <button type="button" id="copyTicketLinkBtn" class="btn btn--secondary">
+              SALIN LINK TIKET
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <strong>UNJUK KABISA VOL 2</strong>
+          <span>KABISA KREASI NUSANTARA · PULAU NUSANTARA</span>
+        </div>
+
+        <div class="footer__links">
+          <a href="index.html">Beranda</a>
+          <a href="tiket.html">Cek Status Tiket</a>
+          <a id="waPanitiaLink" href="#" class="is-hidden" target="_blank" rel="noopener noreferrer">Hubungi Panitia</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/beli.js"></script>
+</body>
+</html>

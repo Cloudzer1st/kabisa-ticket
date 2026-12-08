@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var loc = window.location;
+      var p = loc.pathname;
+      var s = loc.search === "?" ? "" : loc.search;
+      if (!p.endsWith("/") && !p.endsWith(".html")) {
+        loc.replace(p + "/" + s + loc.hash);
+        return;
+      }
+      if (loc.search === "?") {
+        window.history.replaceState(null, "", p + loc.hash);
+      }
+    })();
+  </script>
+  <meta name="theme-color" content="#070809" />
+  <title>Scanner Gerbang — UNJUK KABISA VOL 2</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="scanner.css" />
+</head>
+<body>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <div class="stage">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="../index.html" class="brand-mini" aria-label="Beranda">
+          <img
+            src="https://res.cloudinary.com/dktwbdl1t/image/upload/c_crop,g_north_west,h_291,w_889,x_191,y_397/LOGO_KABISA_KREASI_WHITE_PNG_ohhj8l_po3wit.avif"
+            alt="Kabisa Kreasi Nusantara"
+            class="brand-mini__img"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+
+        <div class="scanner-top-actions">
+          <span class="admin-badge">GERBANG</span>
+          <button type="button" id="lockBtn" class="nav-pill is-hidden">KUNCI</button>
+          <button type="button" id="unpairBtn" class="nav-pill is-hidden">KELUAR</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="scanner-main">
+      <div class="container">
+        <!-- TAHAP 1: PAIRING & UNDUH PACK -->
+        <section id="setupSection" class="scanner-card" aria-labelledby="setupTitle">
+          <span class="payment-card__badge">PERSIAPAN PERANGKAT GERBANG</span>
+          <h1 id="setupTitle" class="order-header__title">UNDUH PACK TIKET</h1>
+          <p class="order-header__desc">
+            Masukkan <strong>SCANNER_KEY</strong> untuk mengunduh daftar tiket <code>VALID</code>, jendela waktu, dan hash PIN agar gerbang dapat beroperasi offline.
+          </p>
+
+          <form id="setupForm" class="order-form" action="javascript:void(0)" novalidate>
+            <div class="form-group">
+              <label for="scannerKeyInput" class="form-label">Scanner Key <span class="req">*</span></label>
+              <div class="key-input-wrap">
+                <input
+                  type="password"
+                  id="scannerKeyInput"
+                  class="form-input"
+                  placeholder="Masukkan SCANNER_KEY"
+                  required
+                />
+                <button type="button" id="toggleScannerKeyBtn" class="btn-copy">LIHAT</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="deviceNameInput" class="form-label">Nama Perangkat / Pintu</label>
+              <input
+                type="text"
+                id="deviceNameInput"
+                class="form-input"
+                placeholder="Contoh: GERBANG-UTAMA-1"
+              />
+            </div>
+
+            <div id="setupError" class="alert-box alert-box--danger is-hidden" role="alert"></div>
+
+            <button type="submit" id="downloadPackBtn" class="btn btn--primary">
+              <span>UNDUH PACK &amp; AKTIFKAN</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- TAHAP 2: LAYAR KUNCI PIN OFFLINE -->
+        <section id="pinSection" class="scanner-card is-hidden" aria-labelledby="pinTitle">
+          <span class="payment-card__badge">VERIFIKASI PETUGAS (OFFLINE)</span>
+          <h1 id="pinTitle" class="order-header__title">MASUKKAN PIN SCANNER</h1>
+          <p id="pinPackSummary" class="order-header__desc">Pack offline siap digunakan.</p>
+
+          <form id="pinLoginForm" class="order-form" action="javascript:void(0)" novalidate>
+            <div class="form-group">
+              <label for="pinInput" class="form-label">PIN Petugas <span class="req">*</span></label>
+              <input
+                type="password"
+                id="pinInput"
+                class="form-input pin-input"
+                inputmode="numeric"
+                maxlength="8"
+                placeholder="••••"
+                required
+              />
+            </div>
+
+            <div id="pinError" class="alert-box alert-box--danger is-hidden" role="alert"></div>
+
+            <button type="submit" class="btn btn--primary">
+              <span>BUKA SCANNER</span>
+            </button>
+
+            <button type="button" id="redownloadFromPinBtn" class="btn btn--secondary">
+              PERBARUI PACK DARI SERVER
+            </button>
+          </form>
+        </section>
+
+        <!-- TAHAP 3: SCANNER GERBANG AKTIF -->
+        <section id="scannerSection" class="is-hidden" aria-label="Scanner Gerbang Aktif">
+          <!-- Status Jendela Waktu & Sinkronisasi -->
+          <div class="gate-status-bar">
+            <div class="gate-status-card">
+              <span class="gate-status-card__label">JAM GERBANG &amp; JENDELA</span>
+              <strong id="gateClockText" class="gate-status-card__clock">--:--:--</strong>
+              <span id="windowStatusBadge" class="window-pill window-pill--closed">MEMERIKSA...</span>
+            </div>
+
+            <div class="gate-status-card">
+              <span class="gate-status-card__label">DATA OFFLINE &amp; SYNC</span>
+              <strong id="packInfoText" class="gate-status-card__meta">0 tiket valid</strong>
+              <span id="unsyncedCountText" class="gate-status-card__sub">0 menunggu sync</span>
+            </div>
+          </div>
+
+          <div class="gate-toolbar">
+            <button type="button" id="syncNowBtn" class="btn btn--primary gate-toolbar__btn">
+              SYNC KE SERVER (<span id="syncBtnCount">0</span>)
+            </button>
+            <button type="button" id="refreshPackBtn" class="btn btn--secondary gate-toolbar__btn">
+              UPDATE PACK
+            </button>
+          </div>
+
+          <div id="gunStatusBar" class="gun-status-bar">
+            <span class="gun-status-dot" aria-hidden="true"></span>
+            <span>SCANNER GUN SIAP — Langsung tembak QR (tanpa klik kotak input)</span>
+          </div>
+          <div id="capsWarning" class="alert-box alert-box--danger is-hidden" role="alert">
+            <strong>Caps Lock Aktif!</strong> Matikan Caps Lock agar scanner gun tidak mengirim huruf besar.
+          </div>
+
+          <div id="scannerToast" class="admin-toast is-hidden" role="status" aria-live="polite"></div>
+
+          <!-- Kamera Viewfinder -->
+          <div class="cam-box">
+            <video id="camVideo" class="cam-video" playsinline autoplay muted></video>
+            <canvas id="camCanvas" hidden></canvas>
+            <div class="cam-reticle" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div id="camPlaceholder" class="cam-placeholder">
+              <p>Kamera belum aktif</p>
+              <button type="button" id="startCamBtn" class="btn btn--primary">NYALAKAN KAMERA QR</button>
+            </div>
+          </div>
+
+          <div class="cam-controls">
+            <button type="button" id="toggleCamBtn" class="btn btn--secondary">HENTIKAN KAMERA</button>
+          </div>
+
+          <!-- Hasil Scan -->
+          <div id="scanResultBox" class="scan-result is-hidden" aria-live="assertive">
+            <div class="scan-result__head">
+              <span id="resBadge" class="res-badge">VALID</span>
+              <button type="button" id="clearResultBtn" class="btn-text-muted">TUTUP</button>
+            </div>
+            <h2 id="resTitle" class="scan-result__title">-</h2>
+            <p id="resDesc" class="scan-result__desc">-</p>
+
+            <!-- Pilih jumlah jika kuota tersisa > 1 -->
+            <div id="multiAdmitBox" class="multi-admit is-hidden">
+              <button type="button" id="admitOneBtn" class="btn btn--primary">MASUK 1 ORANG</button>
+              <button type="button" id="admitAllBtn" class="btn btn--secondary">MASUK SEMUA</button>
+            </div>
+          </div>
+
+          <!-- Input Manual UUID (Cadangan jika layar tamu retak) -->
+          <form id="manualScanForm" class="manual-scan-form" action="javascript:void(0)">
+            <input
+              type="text"
+              id="manualUuidInput"
+              class="form-input"
+              placeholder="Atau tempel UUID tiket manual..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-copy">CEK</button>
+          </form>
+
+          <!-- Riwayat Scan Perangkat -->
+          <div class="admin-subcard">
+            <div class="stats-header">
+              <h2 class="admin-subcard__title">RIWAYAT SCAN PERANGKAT INI</h2>
+              <span id="deviceLabelBadge" class="order-card__code">-</span>
+            </div>
+            <div id="scanHistoryList" class="scan-history-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/logic.js"></script>
+  <script src="../js/vendor/jsQR.js"></script>
+  <script src="scanner.js"></script>
+</body>
+</html>

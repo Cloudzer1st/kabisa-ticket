@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Scanner Gerbang Offline — UNJUK KABISA VOL 2 (Mobile-First 360px)
+   ========================================================================== */
+
+.scanner-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-badge {
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: var(--neon);
+  color: var(--bg-black);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.scanner-main {
+  padding: 20px 0 48px;
+}
+
+.scanner-card {
+  max-width: 440px;
+  margin: 14px auto 0;
+  padding: 20px 16px;
+  background: linear-gradient(155deg, rgba(18, 20, 23, 0.96), rgba(10, 11, 13, 0.98));
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--neon);
+  border-radius: 6px;
+}
+
+.key-input-wrap {
+  display: flex;
+  gap: 8px;
+}
+
+.key-input-wrap .form-input {
+  flex: 1;
+}
+
+.pin-input {
+  text-align: center;
+  font-size: 1.4rem;
+  letter-spacing: 0.35em;
+  font-weight: 700;
+}
+
+/* Status Bar Gerbang */
+.gate-status-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.gate-status-card {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(18, 20, 23, 0.94);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gate-status-card__label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.gate-status-card__clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.gate-status-card__meta {
+  font-size: 0.96rem;
+  color: var(--white);
+}
+
+.gate-status-card__sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.window-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.window-pill--open {
+  background: rgba(156, 224, 35, 0.16);
+  border: 1px solid rgba(156, 224, 35, 0.5);
+  color: var(--neon);
+}
+
+.window-pill--closed {
+  background: rgba(255, 85, 105, 0.14);
+  border: 1px solid rgba(255, 85, 105, 0.45);
+  color: #ff9ca8;
+}
+
+.gate-toolbar {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gate-toolbar__btn {
+  min-height: 44px;
+  font-size: 0.72rem;
+  padding: 8px 10px;
+}
+
+.admin-toast {
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid rgba(156, 224, 35, 0.5);
+  background: rgba(156, 224, 35, 0.12);
+  color: var(--neon);
+}
+
+.admin-toast.is-error {
+  border-color: rgba(255, 80, 100, 0.55);
+  background: rgba(255, 80, 100, 0.14);
+  color: #ffd5da;
+}
+
+/* Viewfinder Kamera */
+.cam-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 360px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 242, 239, 0.22);
+  background: #040506;
+  margin-bottom: 10px;
+}
+
+.cam-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cam-reticle {
+  position: absolute;
+  inset: 16%;
+  pointer-events: none;
+}
+
+.cam-reticle span {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--neon);
+  border-style: solid;
+}
+
+.cam-reticle span:nth-child(1) { top: 0; left: 0; border-width: 3px 0 0 3px; }
+.cam-reticle span:nth-child(2) { top: 0; right: 0; border-width: 3px 3px 0 0; }
+.cam-reticle span:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+.cam-reticle span:nth-child(4) { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+
+.cam-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(7, 8, 9, 0.88);
+  text-align: center;
+}
+
+.cam-placeholder p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.cam-controls {
+  margin-bottom: 12px;
+}
+
+/* Hasil Scan */
+.scan-result {
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  border: 2px solid var(--neon);
+  background: rgba(156, 224, 35, 0.1);
+}
+
+.scan-result--error {
+  border-color: #ff5b6e;
+  background: rgba(255, 91, 110, 0.14);
+}
+
+.scan-result--choose {
+  border-color: #f7f2ef;
+  background: rgba(247, 242, 239, 0.08);
+}
+
+.scan-result__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.res-badge {
+  padding: 4px 10px;
+  border-radius: 3px;
+  background: var(--neon);
+  color: var(--bg-black);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.scan-result--error .res-badge {
+  background: #ff5b6e;
+  color: #fff;
+}
+
+.scan-result--choose .res-badge {
+  background: var(--cream);
+  color: var(--bg-black);
+}
+
+.btn-text-muted {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scan-result__title {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.scan-result__desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--cream);
+}
+
+.multi-admit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Input Manual & Riwayat */
+.manual-scan-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.manual-scan-form .form-input {
+  flex: 1;
+}
+
+.scan-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(7, 8, 9, 0.65);
+  font-size: 0.78rem;
+}
+
+.history-row strong {
+  display: block;
+  color: var(--white);
+}
+
+.history-row span {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.sync-tag {
+  flex-shrink: 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.sync-tag--ok {
+  background: rgba(156, 224, 35, 0.16);
+  color: var(--neon);
+}
+
+.sync-tag--wait {
+  background: rgba(247, 242, 239, 0.12);
+  color: var(--cream);
+}
+
+.sync-tag--flag {
+  background: rgba(255, 91, 110, 0.2);
+  color: #ff9aa6;
+}
+
+@media (min-width: 560px) {
+  .gate-status-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.gun-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(156, 224, 35, 0.35);
+  background: rgba(156, 224, 35, 0.08);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--neon);
+}
+
+.gun-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+}

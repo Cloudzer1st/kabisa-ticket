@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070809" />
+  <title>UNJUK KABISA VOL 2 — Pulau Nusantara | E-Ticket Resmi</title>
+  <meta
+    name="description"
+    content="Satu Panggung, Sepuluh Pulau, Satu Semangat Mahakarya. Pemesanan tiket resmi UNJUK KABISA VOL 2 — Kabisa Kreasi Nusantara."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Kanvas Partikel Hijau & Elemen Nusantara -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Efek Latar Tekstur -->
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+<!-- Kanvas Partikel Hijau & Elemen Nusantara -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Efek Latar Tekstur -->
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+<!-- Lapisan Aura Haki Shockwave & Blur Gelombang dari Tengah (Tanpa Cincin Biru) -->
+  <div id="empAuraLayer" class="emp-aura-layer" aria-hidden="true">
+    <div id="empCoreAura" class="emp-core-aura"></div>
+    <div id="empAuraWave1" class="emp-aura-wave emp-aura-wave--1"></div>
+    <div id="empAuraWave2" class="emp-aura-wave emp-aura-wave--2"></div>
+    <div id="empAuraWave3" class="emp-aura-wave emp-aura-wave--3"></div>
+    <div id="empHakiBlurWave" class="emp-haki-blur"></div>
+  </div>
+
+  <!-- Lapisan Fokus Blur Tengah & Flash EMP Singkat -->
+  <div id="empRadialBlur" class="emp-radial-blur" aria-hidden="true"></div>
+  <div id="empFlash" class="emp-flash" aria-hidden="true"></div>
+
+  <!-- Pembungkus Utama (Target Animasi Micro-Earthquake GSAP) -->
+  <div id="earthquakeStage" class="stage">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="index.html" class="brand-mini" aria-label="Beranda Kabisa Kreasi Nusantara">
+          <img
+            src="https://res.cloudinary.com/dktwbdl1t/image/upload/c_crop,g_north_west,h_291,w_889,x_191,y_397/LOGO_KABISA_KREASI_WHITE_PNG_ohhj8l_po3wit.avif"
+            alt="Kabisa Kreasi Nusantara"
+            class="brand-mini__img"
+            loading="eager"
+            decoding="async"
+          />
+        </a>
+
+        <div class="topbar__actions">
+          <span id="statusBadge" class="status-pill status-pill--open">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span id="statusBadgeText">PENDAFTARAN DIBUKA</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="container hero__inner">
+          <!-- Ornamen Atas (Key Visual Elements) -->
+          <div class="hero__eyebrow" aria-hidden="true">
+            <svg class="kv-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1v9.2l6.5-6.5 1.8 1.8L13.8 12H23v2.5h-9.2l6.5 6.5-1.8 1.8L12 16.3V23H9.5v-6.7L3 22.8l-1.8-1.8L7.7 14.5H1V12h6.7L1.2 5.5 3 3.7l6.5 6.5V1H12z" />
+            </svg>
+            <span class="hero__eyebrow-text">KABISA KREASI NUSANTARA MEMPERSEMBAHKAN</span>
+            <svg class="kv-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1v9.2l6.5-6.5 1.8 1.8L13.8 12H23v2.5h-9.2l6.5 6.5-1.8 1.8L12 16.3V23H9.5v-6.7L3 22.8l-1.8-1.8L7.7 14.5H1V12h6.7L1.2 5.5 3 3.7l6.5 6.5V1H12z" />
+            </svg>
+          </div>
+
+          <!-- Logo Utama Hero + Layer RGB Split -->
+          <h1 id="heroTitle" class="sr-only">UNJUK KABISA VOL 2 — Pulau Nusantara</h1>
+          <div id="heroLogoWrap" class="hero__logo-wrap">
+            <img
+              src="https://res.cloudinary.com/dktwbdl1t/image/upload/v1796717104/copy_of_logo_unjuk_kabisa_2_moynkf.png"
+              alt=""
+              aria-hidden="true"
+              class="hero__logo-img hero__logo-split hero__logo-split--r"
+              loading="eager"
+              decoding="async"
+            />
+            <img
+              src="https://res.cloudinary.com/dktwbdl1t/image/upload/v1796717104/copy_of_logo_unjuk_kabisa_2_moynkf.png"
+              alt=""
+              aria-hidden="true"
+              class="hero__logo-img hero__logo-split hero__logo-split--g"
+              loading="eager"
+              decoding="async"
+            />
+            <img
+              src="https://res.cloudinary.com/dktwbdl1t/image/upload/v1796717104/copy_of_logo_unjuk_kabisa_2_moynkf.png"
+              alt="Logo Unjuk Kabisa Vol 2"
+              class="hero__logo-img hero__logo-img--main"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <p id="eventSubTitle" class="hero__subtitle">PULAU NUSANTARA</p>
+
+          <!-- Divider Surya Kompas -->
+          <div class="hero__divider" aria-hidden="true">
+            <span class="hero__divider-line"></span>
+            <svg class="hero__divider-star" viewBox="0 0 40 40" fill="none">
+              <path
+                d="M20 1L22.2 14L33.4 6.6L26 17.8L39 20L26 22.2L33.4 33.4L22.2 26L20 39L17.8 26L6.6 33.4L14 22.2L1 20L14 17.8L6.6 6.6L17.8 14L20 1Z"
+                fill="#F7F2EF"
+              />
+              <circle cx="20" cy="20" r="2.8" fill="#9CE023" />
+            </svg>
+            <span class="hero__divider-line"></span>
+          </div>
+
+          <!-- Tagline Konsep Acara -->
+          <p class="hero__tagline">
+            <span>SATU PANGGUNG</span>
+            <span>SEPULUH PULAU</span>
+            <span>SATU SEMANGAT MAHAKARYA</span>
+          </p>
+
+          <!-- Strip 5 Elemen Visual Nusantara -->
+          <div class="ornament-strip" aria-hidden="true">
+            <svg class="ornament-item" viewBox="0 0 40 40" fill="currentColor">
+              <path d="M20 2L22.5 14L32.7 7.3L26 17.5L38 20L26 22.5L32.7 32.7L22.5 26L20 38L17.5 26L7.3 32.7L14 22.5L2 20L14 17.5L7.3 7.3L17.5 14L20 2Z" />
+            </svg>
+            <svg class="ornament-item" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M6 22c-3 0-4-3-2-5 2-2 6-1 8-4 2-3 5-6 10-6 6 0 9 4 12 6 3 2 7 1 9 4 2 3-1 6-5 6H12c-3 0-5-3-3-5 2-2 6-1 9-3 3-2 5-4 8-3" />
+            </svg>
+            <svg class="ornament-item" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 4L28 11L34 8L31 20L27 32L20 36L13 32L9 20L6 8L12 11L20 4Z" />
+              <path d="M14 17L18 19M26 17L22 19M17 26L20 28L23 26" />
+            </svg>
+            <svg class="ornament-item" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 3C22 11 28 15 26 24C24 31 18 36 18 36C18 36 12 31 10 24C8 15 14 11 18 3Z" />
+              <path d="M18 15C20 19 22 22 20 27C19 29 18 31 18 31C18 31 17 29 16 27C14 22 16 19 18 15Z" stroke="#9CE023" />
+            </svg>
+            <svg class="ornament-item" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M3 8c4-4 8-4 12 0s8 4 12 0 8-4 14 0" />
+              <path d="M3 15c4-4 8-4 12 0s8 4 12 0 8-4 14 0" stroke="#9CE023" />
+              <path d="M3 22c4-4 8-4 12 0s8 4 12 0 8-4 14 0" />
+            </svg>
+          </div>
+
+          <!-- Tombol Aksi Utama -->
+          <div class="hero__cta-group">
+            <a id="ctaBuyBtn" href="beli.html" class="btn btn--primary">
+              <span>PESAN TIKET SEKARANG</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 5h12v12h-3V10.12L6.41 19.71 4.29 17.59 13.88 8H7V5z" />
+              </svg>
+            </a>
+
+            <a href="tiket.html" class="btn btn--secondary">
+              <span>SUDAH PESAN? CEK TIKET / QR</span>
+            </a>
+          </div>
+
+          <p id="statusNote" class="hero__status-note" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Informasi Acara -->
+      <section class="section info-section" aria-labelledby="infoHeading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header__kicker">
+              <span class="kv-slices" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span>DETAIL ACARA</span>
+            </div>
+            <h2 id="infoHeading" class="section-header__title">INFORMASI PELAKSANAAN</h2>
+          </div>
+
+          <div class="info-grid">
+            <article class="info-card">
+              <span class="info-card__label">TANGGAL &amp; WAKTU</span>
+              <strong id="infoDate" class="info-card__value">Segera Diumumkan</strong>
+            </article>
+
+            <article class="info-card">
+              <span class="info-card__label">LOKASI ACARA</span>
+              <strong id="infoVenue" class="info-card__value">Teater Tertutup Dago Tea House</strong>
+            </article>
+
+            <article class="info-card info-card--highlight">
+              <span class="info-card__label">HARGA TIKET</span>
+              <strong id="infoPrice" class="info-card__value">GRATIS</strong>
+              <span id="infoPriceSub" class="info-card__sub">Pendaftaran &amp; verifikasi manual</span>
+            </article>
+
+            <article class="info-card">
+              <span class="info-card__label">KUOTA PENGUNJUNG</span>
+              <strong id="infoQuota" class="info-card__value">±700 Pengunjung</strong>
+              <span id="infoQuotaSub" class="info-card__sub">Wajib registrasi untuk QR gerbang</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alur Pemesanan E-Ticket -->
+      <section class="section flow-section" aria-labelledby="flowHeading">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header__kicker">
+              <span class="kv-asterisk" aria-hidden="true">*</span>
+              <span>SISTEM E-TICKET</span>
+            </div>
+            <h2 id="flowHeading" class="section-header__title">ALUR MENDAPATKAN TIKET</h2>
+          </div>
+
+          <ol class="flow-list">
+            <li class="flow-item">
+              <span class="flow-item__num">01</span>
+              <div class="flow-item__body">
+                <h3>Isi Formulir Pemesanan</h3>
+                <p>Masukkan nama, nomor WhatsApp aktif, jumlah tiket, dan ikuti instruksi konfirmasi di halaman pemesanan.</p>
+              </div>
+            </li>
+
+            <li class="flow-item">
+              <span class="flow-item__num">02</span>
+              <div class="flow-item__body">
+                <h3>Verifikasi oleh Panitia</h3>
+                <p>Data Anda tercatat di sistem panitia. Setelah divalidasi (status <strong>VALID</strong>), tiket QR Anda aktif otomatis.</p>
+              </div>
+            </li>
+
+            <li class="flow-item">
+              <span class="flow-item__num">03</span>
+              <div class="flow-item__body">
+                <h3>Buka Link &amp; Scan di Gerbang</h3>
+                <p>Simpan link tiket Anda. Tunjukkan QR Code unik saat memasuki gerbang acara untuk pemindaian cepat.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <strong>UNJUK KABISA VOL 2</strong>
+          <span>KABISA KREASI NUSANTARA · PULAU NUSANTARA</span>
+        </div>
+
+        <div class="footer__links">
+          <a href="beli.html">Pesan Tiket</a>
+          <a href="tiket.html">Cek Status Tiket</a>
+          <a id="waPanitiaLink" href="#" class="is-hidden" target="_blank" rel="noopener noreferrer">Hubungi Panitia</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

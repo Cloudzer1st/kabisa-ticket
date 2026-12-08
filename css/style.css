@@ -1,0 +1,1285 @@
+/* ==========================================================================
+   UNJUK KABISA VOL 2 — Key Visual Style Sheet
+   Palette:
+     - Pitch Black : #070809 / #0D0E10
+     - Neon Lime   : #9CE023 / #B8D432
+     - Cream White : #F7F2EF
+     - Earth Wood  : #76543B
+   Font: Helvetica (Bold / Regular)
+   Mobile-first base: 360px
+   ========================================================================== */
+
+:root {
+  --bg-black: #070809;
+  --bg-surface: #0e1012;
+  --bg-card: #121417;
+  --neon: #9ce023;
+  --neon-soft: #b8d432;
+  --neon-glow: rgba(156, 224, 35, 0.35);
+  --cream: #f7f2ef;
+  --white: #ffffff;
+  --muted: #a6a39e;
+  --wood: #76543b;
+  --wood-border: rgba(118, 84, 59, 0.45);
+  --border-subtle: rgba(247, 242, 239, 0.12);
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-black);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-black);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Canvas Partikel & Lapisan Efek EMP (Tanpa Cincin Biru)
+   ========================================================================== */
+
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bg-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(156, 224, 35, 0.11) 0%, transparent 52%),
+    radial-gradient(circle at 50% 100%, rgba(118, 84, 59, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+/* Radial Focus Blur: pusat tetap fokus, blur menyapu dari tengah ke luar via GPU scale */
+/* ==========================================================================
+   Aura Haki Shockwave, Blur Gelombang Pusat & Flash (Bebas Cincin Biru)
+   ========================================================================== */
+
+.emp-aura-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.emp-core-aura {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  width: 78vmax;
+  height: 78vmax;
+  transform: translate(-50%, -50%) scale(0.5);
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(247, 242, 239, 0.34) 0%,
+    rgba(156, 224, 35, 0.36) 28%,
+    rgba(184, 212, 50, 0.14) 54%,
+    rgba(7, 8, 9, 0) 74%
+  );
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.emp-aura-wave {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  width: 118vmax;
+  height: 118vmax;
+  transform: translate(-50%, -50%) scale(0.08);
+  border-radius: 50%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* Gelombang 1: Tekanan Inti Haki / EMP (Krem -> Hijau Neon) */
+.emp-aura-wave--1 {
+  background: radial-gradient(
+    circle,
+    rgba(7, 8, 9, 0) 34%,
+    rgba(156, 224, 35, 0.14) 44%,
+    rgba(247, 242, 239, 0.52) 50%,
+    rgba(156, 224, 35, 0.44) 55%,
+    rgba(184, 212, 50, 0.14) 64%,
+    rgba(7, 8, 9, 0) 74%
+  );
+}
+
+/* Gelombang 2: Aura Hijau & Bara Kayu Nusantara */
+.emp-aura-wave--2 {
+  background: radial-gradient(
+    circle,
+    rgba(7, 8, 9, 0) 30%,
+    rgba(118, 84, 59, 0.2) 43%,
+    rgba(156, 224, 35, 0.38) 51%,
+    rgba(184, 212, 50, 0.18) 60%,
+    rgba(7, 8, 9, 0) 72%
+  );
+}
+
+/* Gelombang 3: Riak Aura Susulan Saat Aftershock */
+.emp-aura-wave--3 {
+  background: radial-gradient(
+    circle,
+    rgba(7, 8, 9, 0) 35%,
+    rgba(156, 224, 35, 0.1) 46%,
+    rgba(215, 255, 122, 0.36) 51%,
+    rgba(156, 224, 35, 0.2) 58%,
+    rgba(7, 8, 9, 0) 70%
+  );
+}
+
+/* Gelombang Blur Haki: zona blur berbentuk wavefront yang menyebar dari tengah */
+.emp-haki-blur {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  width: 135vmax;
+  height: 135vmax;
+  transform: translate(-50%, -50%) scale(0.08);
+  border-radius: 50%;
+  opacity: 0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  -webkit-mask-image: radial-gradient(
+    circle,
+    transparent 0%,
+    transparent 20%,
+    rgba(0, 0, 0, 0.85) 37%,
+    rgba(0, 0, 0, 0.95) 48%,
+    transparent 65%
+  );
+  mask-image: radial-gradient(
+    circle,
+    transparent 0%,
+    transparent 20%,
+    rgba(0, 0, 0, 0.85) 37%,
+    rgba(0, 0, 0, 0.95) 48%,
+    transparent 65%
+  );
+  will-change: transform, opacity;
+}
+
+/* Radial Focus Blur: pusat bening, tepi blur menyebar ke luar */
+.emp-radial-blur {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 32%,
+    transparent 12%,
+    rgba(0, 0, 0, 0.5) 36%,
+    #000 72%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 32%,
+    transparent 12%,
+    rgba(0, 0, 0, 0.5) 36%,
+    #000 72%
+  );
+  transform-origin: 50% 32%;
+  will-change: transform, opacity;
+}
+
+/* Flash EMP Singkat (Krem-Putih ke Hijau Neon, bebas biru) */
+.emp-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 32%,
+    rgba(247, 242, 239, 0.85) 0%,
+    rgba(156, 224, 35, 0.4) 34%,
+    rgba(118, 84, 59, 0.12) 56%,
+    rgba(7, 8, 9, 0) 78%
+  );
+  mix-blend-mode: screen;
+  transform-origin: 50% 32%;
+  will-change: opacity, transform;
+}
+
+/* ==========================================================================
+   Stage Utama
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transform-origin: 50% 34%;
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ==========================================================================
+   Topbar & Logo Kiri Atas
+   ========================================================================== */
+
+.topbar {
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(7, 8, 9, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.topbar__inner {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-mini {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand-mini__img {
+  display: block;
+  height: 28px;
+  width: auto;
+  max-width: 132px;
+  object-fit: contain;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 224, 35, 0.4);
+  background: rgba(156, 224, 35, 0.08);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--neon);
+  white-space: nowrap;
+}
+
+.status-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  animation: pulseDot 1.8s infinite;
+}
+
+.status-pill--closed {
+  border-color: rgba(247, 242, 239, 0.25);
+  background: rgba(247, 242, 239, 0.06);
+  color: var(--muted);
+}
+
+.status-pill--closed .status-pill__dot {
+  background: var(--muted);
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+/* ==========================================================================
+   Hero Section, Logo Hero & Layer RGB Split
+   ========================================================================== */
+
+.hero {
+  padding: 28px 0 36px;
+  text-align: center;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--cream);
+  opacity: 0.88;
+}
+
+.hero__eyebrow-text {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.kv-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--neon);
+  flex-shrink: 0;
+}
+
+.hero__logo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto 8px;
+}
+
+.hero__logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero__logo-img--main {
+  position: relative;
+  z-index: 2;
+  filter:
+    drop-shadow(0 0 22px rgba(156, 224, 35, 0.2))
+    drop-shadow(0 12px 28px rgba(0, 0, 0, 0.9));
+}
+
+.hero__logo-split {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.hero__logo-split--r {
+  filter: drop-shadow(-2px 0 0 rgba(255, 64, 96, 0.9)) sepia(1) saturate(6) hue-rotate(-38deg);
+}
+
+.hero__logo-split--g {
+  filter: drop-shadow(2px 0 0 rgba(156, 224, 35, 0.95)) sepia(1) saturate(6) hue-rotate(48deg);
+}
+
+.hero__subtitle {
+  margin: 4px 0 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--cream);
+  text-transform: uppercase;
+}
+
+.hero__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 280px;
+  margin: 2px auto 14px;
+}
+
+.hero__divider-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--wood-border), transparent);
+}
+
+.hero__divider-star {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.hero__tagline {
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--cream);
+  opacity: 0.92;
+}
+
+/* Strip 5 Elemen Nusantara */
+.ornament-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--cream);
+  opacity: 0.85;
+}
+
+.ornament-item {
+  width: 22px;
+  height: 20px;
+}
+
+/* CTA Buttons */
+.hero__cta-group {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: var(--neon);
+  color: var(--bg-black);
+  border: 2px solid var(--neon);
+  box-shadow: 0 0 24px rgba(156, 224, 35, 0.28);
+}
+
+.btn--primary:hover {
+  background-color: var(--neon-soft);
+  border-color: var(--neon-soft);
+  box-shadow: 0 0 32px rgba(156, 224, 35, 0.45);
+}
+
+.btn--primary.is-disabled {
+  background-color: #242724;
+  border-color: #363a35;
+  color: var(--muted);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.btn__arrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn--secondary {
+  background-color: rgba(247, 242, 239, 0.04);
+  color: var(--cream);
+  border: 1px solid rgba(247, 242, 239, 0.3);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(247, 242, 239, 0.1);
+  border-color: var(--cream);
+}
+
+.hero__status-note {
+  margin: 10px 0 0;
+  min-height: 18px;
+  font-size: 0.76rem;
+  color: var(--neon-soft);
+}
+
+/* ==========================================================================
+   Section Umum, Detail Acara & Alur Tiket
+   ========================================================================== */
+
+.section {
+  padding: 26px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  margin-bottom: 16px;
+}
+
+.section-header__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--neon);
+  text-transform: uppercase;
+}
+
+/* Elemen Key Visual: Garis Irisan Kinetik */
+.kv-slices {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+
+.kv-slices i {
+  display: block;
+  height: 100%;
+  background: var(--neon);
+}
+
+.kv-slices i:nth-child(1) { width: 1px; opacity: 0.35; }
+.kv-slices i:nth-child(2) { width: 2px; opacity: 0.55; }
+.kv-slices i:nth-child(3) { width: 2px; opacity: 0.75; }
+.kv-slices i:nth-child(4) { width: 3px; opacity: 0.9; }
+.kv-slices i:nth-child(5) { width: 4px; opacity: 1; }
+
+.kv-asterisk {
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--neon);
+}
+
+.section-header__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.info-card {
+  background: linear-gradient(145deg, rgba(18, 20, 23, 0.94), rgba(10, 11, 13, 0.96));
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--wood);
+  border-radius: 4px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-card--highlight {
+  border-left-color: var(--neon);
+}
+
+.info-card__label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.info-card__value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  word-break: break-word;
+}
+
+.info-card--highlight .info-card__value {
+  color: var(--neon);
+}
+
+.info-card__sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* Alur Tiket */
+.flow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flow-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(18, 20, 23, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+}
+
+.flow-item__num {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neon);
+  color: var(--bg-black);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.flow-item__body h3 {
+  margin: 0 0 3px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.flow-item__body p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(7, 8, 9, 0.92);
+  padding: 20px 0 28px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer__brand strong {
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+
+.footer__brand span {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer__links a {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--neon);
+  text-decoration: none;
+}
+
+.footer__links a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsif Tablet & Desktop
+   ========================================================================== */
+
+@media (min-width: 560px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .brand-mini__img {
+    height: 34px;
+    max-width: 160px;
+  }
+
+  .hero {
+    padding: 40px 0 48px;
+  }
+
+  .hero__tagline {
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .hero__tagline span:not(:last-child)::after {
+    content: "·";
+    margin-left: 14px;
+    color: var(--neon);
+  }
+
+  .hero__cta-group {
+    flex-direction: row;
+    max-width: 520px;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   Halaman Pemesanan (beli.html) — Mobile-First 360px
+   ========================================================================== */
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(247, 242, 239, 0.05);
+  color: var(--cream);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.nav-pill:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+.order-main {
+  padding: 24px 0 40px;
+}
+
+.order-header {
+  margin-bottom: 18px;
+}
+
+.order-header__title {
+  margin: 4px 0 6px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.order-header__desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Kartu Info Rekening */
+.payment-card {
+  background: linear-gradient(155deg, rgba(18, 20, 23, 0.96), rgba(10, 11, 13, 0.98));
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--neon);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.payment-card__badge {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--neon);
+  margin-bottom: 4px;
+}
+
+.payment-card__title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.bank-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(7, 8, 9, 0.78);
+  border: 1px solid rgba(156, 224, 35, 0.3);
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.bank-box__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bank-box__bank {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--neon);
+}
+
+.bank-box__number {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+
+.bank-box__owner {
+  font-size: 0.82rem;
+  color: var(--cream);
+}
+
+.btn-copy {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--neon);
+  background: rgba(156, 224, 35, 0.12);
+  color: var(--neon);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.btn-copy:active {
+  transform: scale(0.97);
+}
+
+.notice-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: rgba(118, 84, 59, 0.2);
+  border: 1px solid rgba(156, 224, 35, 0.35);
+}
+
+.notice-box__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--neon);
+  color: var(--bg-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.notice-box__text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--cream);
+  line-height: 1.45;
+}
+
+.payment-card__note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Formulir */
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+
+.req {
+  color: var(--neon);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(247, 242, 239, 0.22);
+  background: rgba(18, 20, 23, 0.92);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 1rem; /* Mencegah auto-zoom di iOS */
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-input::placeholder {
+  color: #6d6b67;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--neon);
+  box-shadow: 0 0 0 3px rgba(156, 224, 35, 0.18);
+}
+
+.form-hint {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.form-error {
+  min-height: 16px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ff6b7a;
+}
+
+/* Pengatur Jumlah Tiket */
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 210px;
+}
+
+.qty-btn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(247, 242, 239, 0.25);
+  background: rgba(247, 242, 239, 0.06);
+  color: var(--white);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+.qty-input {
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Ringkasan Nominal */
+.summary-box {
+  padding: 14px;
+  border-radius: 4px;
+  background: rgba(18, 20, 23, 0.88);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.summary-row strong {
+  color: var(--cream);
+}
+
+.summary-row--total {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.94rem;
+  color: var(--white);
+}
+
+.summary-row--total strong {
+  font-size: 1.08rem;
+  color: var(--neon);
+}
+
+/* Upload Bukti Pembayaran */
+.upload-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  min-height: 112px;
+  padding: 18px 14px;
+  border: 2px dashed rgba(156, 224, 35, 0.45);
+  border-radius: 6px;
+  background: rgba(156, 224, 35, 0.04);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.upload-box:hover {
+  background: rgba(156, 224, 35, 0.09);
+  border-color: var(--neon);
+}
+
+.upload-box__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.upload-box__title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--neon);
+}
+
+.upload-box__sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.preview-wrap {
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(18, 20, 23, 0.95);
+}
+
+.preview-wrap__img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #050506;
+}
+
+.preview-wrap__meta {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.btn-text-danger {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  color: #ff6b7a;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Alert Box */
+.alert-box {
+  padding: 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 0.84rem;
+}
+
+.alert-box--danger {
+  background: rgba(255, 70, 90, 0.12);
+  border: 1px solid rgba(255, 70, 90, 0.45);
+  color: #ffd5da;
+}
+
+.alert-box p {
+  margin: 4px 0 12px;
+}
+
+/* Kartu Bukti Pengisian Form (Receipt) */
+.receipt-card {
+  background: linear-gradient(155deg, rgba(18, 20, 23, 0.98), rgba(10, 11, 13, 0.98));
+  border: 1px solid rgba(156, 224, 35, 0.45);
+  border-radius: 6px;
+  padding: 18px 16px;
+}
+
+.receipt-card__head {
+  margin-bottom: 16px;
+}
+
+.receipt-card__title {
+  margin: 10px 0 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.receipt-card__sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--cream);
+}
+
+.receipt-list {
+  margin: 0 0 18px;
+  padding: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+.receipt-row dt {
+  color: var(--muted);
+}
+
+.receipt-row dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  color: var(--white);
+  word-break: break-all;
+}
+
+.receipt-row dd.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--neon-soft);
+}
+
+.receipt-row--highlight dd {
+  color: var(--neon);
+  font-size: 1rem;
+}
+
+.receipt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-pill__dot {
+    animation: none !important;
+  }
+
+  .emp-aura-layer,
+  .emp-radial-blur,
+  .emp-flash,
+  .hero__logo-split {
+    display: none !important;
+  }
+}

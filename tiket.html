@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tiket Unjuk Kabisa Vol 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--black:#000;--cream:#f6f2ef;--lime:#b8d432;--glow:#99dc03;--bronze:#7a553a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--black)}
+body{margin:0;height:100%;background:var(--black);color:var(--cream);font:400 16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
+body.lock{overflow:hidden}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+#stage{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px 20px 64px;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#flash{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(circle at 50% 46%,rgba(230,255,140,.9),rgba(153,220,3,.25) 40%,transparent 70%)}
+#scene{--rx:0;--ry:0;--gx:38;--gy:28;--en:1;position:relative;z-index:2;width:min(84vw,340px,calc((100dvh - 170px)*340/560));aspect-ratio:340/560;perspective:1100px;container-type:inline-size;touch-action:none}
+.emp #scene{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 calc(var(--r,0px) - 50px),transparent var(--r,0px));mask-image:radial-gradient(circle at 50% 50%,#000 calc(var(--r,0px) - 50px),transparent var(--r,0px))}
+#card{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc((1 - var(--en))*-280px)) rotateX(calc(var(--rx)*1deg + (1 - var(--en))*22deg)) rotateY(calc(var(--ry)*1deg)) scale(calc(.9 + var(--en)*.1))}
+.ly{position:absolute;inset:0;border-radius:4.6cqw;-webkit-mask:radial-gradient(circle at 0 67%,transparent 3.4cqw,#000 3.6cqw) left/51% 100% no-repeat,radial-gradient(circle at 100% 67%,transparent 3.4cqw,#000 3.6cqw) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 67%,transparent 3.4cqw,#000 3.6cqw) left/51% 100% no-repeat,radial-gradient(circle at 100% 67%,transparent 3.4cqw,#000 3.6cqw) right/51% 100% no-repeat}
+.ed{background:linear-gradient(90deg,#171d07,#344012 50%,#171d07)}
+.face{display:flex;flex-direction:column;overflow:hidden;background:#050505;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.4)}
+.art{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;background:radial-gradient(120% 75% at 50% 105%,rgba(153,220,3,.3),transparent 62%),linear-gradient(#0a0c06,#030303)}
+.orn{position:absolute;inset:0;width:100%;height:100%;color:var(--lime);opacity:.5}
+.lg{position:relative;width:74%;height:auto;filter:drop-shadow(0 0 2.4cqw rgba(153,220,3,.35))}
+.pn{position:relative;margin:0;font-size:2.9cqw;letter-spacing:.42em;padding-left:.42em}
+.info{display:grid;grid-template-columns:1.7fr 1fr 1.1fr;gap:3cqw;padding:3.6cqw 6cqw 4.2cqw;background:#050505}
+.info span{display:block;font-size:2.5cqw;letter-spacing:.14em;opacity:.55}
+.info b{display:block;font-size:4.7cqw;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stub{height:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;color:#0a0a0a;border-top:2px dashed rgba(0,0,0,.4);background:linear-gradient(#f6f2ef,#e6dfd6)}
+.qr{height:72%;aspect-ratio:1}
+#qr{display:block;width:100%;height:100%;image-rendering:pixelated}
+.stub p{margin:0;font-size:2.8cqw;font-weight:700;letter-spacing:.04em}
+.foil,.gloss,.sheen,.grain{position:absolute;inset:0;pointer-events:none}
+.foil{background:conic-gradient(from calc(var(--ry)*6deg) at 50% 38%,#99dc03,#f6f2ef,#7a553a,#99dc03,#e3ff7a,#99dc03);mix-blend-mode:color-dodge;opacity:.4;-webkit-mask-image:linear-gradient(#000 0 40%,transparent 52%);mask-image:linear-gradient(#000 0 40%,transparent 52%)}
+.gloss{background:radial-gradient(circle at calc(var(--gx)*1%) calc(var(--gy)*1%),rgba(255,255,255,.55),rgba(255,255,255,0) 44%);mix-blend-mode:soft-light}
+.sheen{background:linear-gradient(112deg,transparent calc(var(--gx)*1% - 20%),rgba(255,255,255,.2) calc(var(--gx)*1%),transparent calc(var(--gx)*1% + 12%))}
+.grain{opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#under{position:absolute;left:10%;right:10%;bottom:-3%;height:5%;z-index:-1;background:radial-gradient(50% 50% at 50% 50%,rgba(153,220,3,.5),transparent 72%);filter:blur(12px);opacity:calc(var(--en)*.9)}
+.cap{position:relative;z-index:2;text-align:center;max-width:340px}
+.cap p{margin:0}
+.cap .st{display:inline-block;margin-bottom:8px;padding:6px 14px;background:var(--lime);color:#000;font-weight:700;font-size:13px;letter-spacing:.06em}
+.cap .tx{font-size:15px}
+.cap .hn{font-size:13px;opacity:.6;margin-top:4px}
+.js .cap>*{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.js .in .cap>*{opacity:1;transform:none}
+.in .cap>:nth-child(2){transition-delay:.12s}.in .cap>:nth-child(3){transition-delay:.24s}
+.foot{position:absolute;left:20px;right:20px;bottom:18px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;opacity:.65}
+.foot a,.foot button{appearance:none;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+#skip{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;appearance:none;background:rgba(0,0,0,.4);border:1px solid var(--cream);color:var(--cream);font:700 12px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;padding:12px 20px;cursor:pointer}
+[hidden]{display:none !important}
+/* Panel status non-VALID & pencarian kode tiket */
+.panel{position:relative;z-index:2;width:min(92vw,360px);padding:22px 18px;border:1px solid rgba(246,242,239,.16);border-left:3px solid var(--lime);border-radius:6px;background:linear-gradient(155deg,#121417,#08090a);text-align:left}
+.panel h1{margin:10px 0 8px;font-size:20px;line-height:1.25}
+.panel p{margin:0 0 14px;font-size:14px;color:rgba(246,242,239,.8)}
+.panel .badge{display:inline-block;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;border-radius:3px}
+.badge--pending{background:rgba(184,212,50,.15);color:var(--lime);border:1px solid rgba(184,212,50,.45)}
+.badge--rejected{background:rgba(255,75,95,.15);color:#ff8694;border:1px solid rgba(255,75,95,.45)}
+.badge--neutral{background:rgba(246,242,239,.1);color:var(--cream);border:1px solid rgba(246,242,239,.25)}
+.panel__meta{margin:12px 0 16px;padding:10px 12px;background:rgba(0,0,0,.45);border:1px solid rgba(246,242,239,.12);border-radius:4px;font-size:13px}
+.panel__meta div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.panel__meta span{opacity:.65}
+.panel__meta strong{text-align:right;word-break:break-word}
+.panel input{width:100%;min-height:48px;padding:10px 12px;margin-bottom:10px;border:1px solid rgba(246,242,239,.25);border-radius:4px;background:#070809;color:var(--cream);font:400 16px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.panel__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;padding:12px 16px;border-radius:4px;border:0;background:var(--lime);color:#000;font:700 13px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;cursor:pointer}
+.panel__btn--ghost{background:transparent;color:var(--cream);border:1px solid rgba(246,242,239,.3)}
+@media (prefers-reduced-motion:reduce){.js .cap>*{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+
+  <!-- Panel Memuat -->
+  <section id="loadingPanel" class="panel" hidden>
+    <span class="badge badge--neutral">MEMERIKSA TIKET</span>
+    <h1>Memuat Data Tiket...</h1>
+    <p>Menghubungkan ke server panitia untuk memeriksa status verifikasi Anda.</p>
+  </section>
+
+  <!-- Panel Pencarian (jika dibuka tanpa ?id=) -->
+  <section id="lookupPanel" class="panel" hidden>
+    <span class="badge badge--neutral">CEK E-TICKET</span>
+    <h1>Buka Tiket Anda</h1>
+    <p>Masukkan Kode Tiket (UUID) atau tempel link tiket yang Anda terima saat pendaftaran.</p>
+    <form id="lookupForm">
+      <input type="text" id="lookupInput" placeholder="Contoh: 3f1c2a9e-7b4d-4c8a-..." autocomplete="off" required>
+      <button type="submit" class="panel__btn">CEK STATUS TIKET</button>
+    </form>
+    <a href="index.html" class="panel__btn panel__btn--ghost">Kembali ke Beranda</a>
+  </section>
+
+  <!-- Panel Status PENDING / REJECTED / NOT_FOUND -->
+  <section id="statusPanel" class="panel" hidden aria-live="polite">
+    <span id="statusBadge" class="badge badge--pending">PENDING</span>
+    <h1 id="statusTitle">Menunggu Verifikasi</h1>
+    <p id="statusMessage"></p>
+    <div id="statusMeta" class="panel__meta" hidden></div>
+    <button type="button" id="refreshStatusBtn" class="panel__btn" hidden>PERIKSA ULANG STATUS</button>
+    <a id="statusActionLink" href="beli.html" class="panel__btn" hidden>PESAN ULANG TIKET</a>
+    <button type="button" id="openLookupBtn" class="panel__btn panel__btn--ghost">Cek Kode Tiket Lain</button>
+    <a href="index.html" class="panel__btn panel__btn--ghost">Kembali ke Beranda</a>
+  </section>
+
+  <!-- Kartu Tiket 3D Prototipe (HANYA TAMPIL JIKA STATUS VALID) -->
+  <div id="scene" hidden>
+    <div id="card">
+      <div class="ly face" id="face">
+        <div class="art">
+          <svg class="orn" viewBox="0 0 340 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M14 14h26M14 14v26M326 14h-26M326 14v26"/>
+            <path d="M16 250c0-26 34-26 34 0s-22 18-22 0M16 250c-12 0-16 14-6 22M324 250c0-26-34-26-34 0s22 18 22 0M324 250c12 0 16 14 6 22"/>
+            <path d="M20 160c0-18 26-18 26 0s-17 13-17 0M320 160c0-18-26-18-26 0s17 13 17 0"/>
+            <path d="M170 20l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="currentColor"/>
+            <path d="M8 120v60M13 126v48M18 133v34M322 120v60M327 126v48M332 133v34"/>
+          </svg>
+          <!-- Boleh diganti kembali ke src="data:image/png;base64,..." asli dari file prototipe Anda agar 100% offline -->
+          <img class="lg" alt="Unjuk Kabisa Vol 2" src="https://res.cloudinary.com/dktwbdl1t/image/upload/v1796717104/copy_of_logo_unjuk_kabisa_2_moynkf.png">
+          <p class="pn">PULAU NUSANTARA</p>
+        </div>
+        <div class="info">
+          <div><span>NAMA</span><b id="ticketName">-</b></div>
+          <div><span>JUMLAH</span><b id="ticketQty">-</b></div>
+          <div><span>KODE</span><b id="code">--------</b></div>
+        </div>
+        <div class="stub"><div class="qr"><canvas id="qr" aria-label="Kode QR tiket"></canvas></div><p>Pindai di pintu masuk</p></div>
+        <div class="foil"></div><div class="gloss"></div><div class="sheen"></div><div class="grain"></div>
+      </div>
+    </div>
+    <div id="under"></div>
+  </div>
+  <div id="ticketCap" class="cap" hidden><p class="st">VALID</p><p class="tx">Tunjukkan QR ini di pintu masuk dan naikkan kecerahan layar.</p><p class="hn"></p></div>
+  <div id="ticketFoot" class="foot" hidden><a href="index.html">Beranda</a><button id="checkOtherBtn" type="button">Cek tiket lain</button><button id="replay" type="button">Putar ulang animasi</button></div>
+</div>
+<button id="skip" type="button" hidden>LEWATI</button>
+
+<script src="js/config.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/vendor/qrcode.min.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var Logic=window.KabisaLogic;
+var stage=$('#stage'),scene=$('#scene'),card=$('#card'),face=$('#face'),cv=$('#fx'),ctx=cv.getContext('2d'),flash=$('#flash'),skip=$('#skip'),body=document.body;
+var loadingPanel=$('#loadingPanel'),lookupPanel=$('#lookupPanel'),statusPanel=$('#statusPanel'),ticketCap=$('#ticketCap'),ticketFoot=$('#ticketFoot');
+var lookupForm=$('#lookupForm'),lookupInput=$('#lookupInput'),statusBadge=$('#statusBadge'),statusTitle=$('#statusTitle'),statusMessage=$('#statusMessage'),statusMeta=$('#statusMeta');
+var refreshStatusBtn=$('#refreshStatusBtn'),statusActionLink=$('#statusActionLink'),openLookupBtn=$('#openLookupBtn'),checkOtherBtn=$('#checkOtherBtn');
+
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=matchMedia('(max-width: 700px)').matches;
+var W=0,H=0,dpr=1,cx=0,cy=0,P=[],mode='idle',t0=0,last=0,det=false,ft=16,lastAdapt=0,amb=0,rafStarted=false,currentId='';
+var capI=mobile?170:300,capA=mobile?50:100,cap=capI;
+var COL=['#99dc03','#f6f2ef','#7a553a'];
+var rx=0,ry=0,trx=0,tryy=0,lastPtr=-1e9;
+function rnd(a,b){return a+Math.random()*(b-a);}
+function cl(x){return Math.max(0,Math.min(1,x));}
+function eo(p){return 1-Math.pow(1-p,3);}
+
+for(var i=1;i<=6;i++){var e=document.createElement('div');e.className='ly ed';e.style.transform='translateZ('+(-i*1.5)+'px)';card.insertBefore(e,face);}
+
+function size(){
+  dpr=Math.min(window.devicePixelRatio||1,2);W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  var a=stage.getBoundingClientRect(),b=scene.getBoundingClientRect();
+  cx=b.width?(b.left-a.left+b.width/2):W/2;
+  cy=b.height?(b.top-a.top+b.height/2):H/2;
+}
+function mk(draw){var c=document.createElement('canvas');c.width=c.height=64;draw(c.getContext('2d'));return c;}
+var spr=COL.map(function(col){return[
+  mk(function(g){var gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,col);gr.addColorStop(.35,col+'aa');gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fillRect(0,0,64,64);}),
+  mk(function(g){g.strokeStyle=col;g.lineWidth=7;g.lineCap='round';g.beginPath();for(var k=0;k<4;k++){var a=k*Math.PI/4;g.moveTo(32-Math.cos(a)*24,32-Math.sin(a)*24);g.lineTo(32+Math.cos(a)*24,32+Math.sin(a)*24);}g.stroke();}),
+  mk(function(g){g.fillStyle=col;g.beginPath();g.moveTo(32,4);g.lineTo(52,58);g.lineTo(14,46);g.closePath();g.fill();})
+];});
+function pick(){var r=Math.random();return r<.66?0:r<.88?1:2;}
+function add(x,y,vx,vy,s,life,type,g,c){if(P.length>=cap)return;P.push({x:x,y:y,vx:vx,vy:vy,s:s,l:life,m:life,t:type,g:g,c:c===undefined?pick():c,r:Math.random()*6.28,vr:(Math.random()-.5)*6});}
+
+function core(r,a){var g=ctx.createRadialGradient(cx,cy,0,cx,cy,r*2.4);g.addColorStop(0,'rgba(245,255,200,'+a+')');g.addColorStop(.3,'rgba(184,212,50,'+(a*.7)+')');g.addColorStop(1,'rgba(153,220,3,0)');ctx.fillStyle=g;ctx.fillRect(cx-r*2.4,cy-r*2.4,r*4.8,r*4.8);}
+function ring(R,th,a){if(R<=0||a<=0)return;var g=ctx.createRadialGradient(cx,cy,Math.max(0,R-th),cx,cy,R+th*.5);g.addColorStop(0,'rgba(153,220,3,0)');g.addColorStop(.6,'rgba(184,212,50,'+(.5*a)+')');g.addColorStop(.82,'rgba(240,255,170,'+a+')');g.addColorStop(1,'rgba(153,220,3,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+function bolt(x,y,ang,len){ctx.beginPath();ctx.moveTo(x,y);for(var i=0;i<5;i++){var a=ang+rnd(-.8,.8);x+=Math.cos(a)*len/5;y+=Math.sin(a)*len/5;ctx.lineTo(x,y);}ctx.stroke();}
+
+var RINGS=[[700,1500,1,.95],[850,1800,.88,.55],[1000,2100,.76,.35]];
+function drawFx(t,dt){
+  var Rmax=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*1.05;
+  ctx.globalCompositeOperation='lighter';ctx.lineWidth=1.4;ctx.strokeStyle='#e3ff7a';
+  if(t<700){var k=t/700;core(6+28*k*k,.25+.75*k);ctx.globalAlpha=.4+.5*k;for(var i=0;i<3;i++){var a=rnd(0,6.28);bolt(cx+Math.cos(a)*10,cy+Math.sin(a)*10,a,rnd(30,40+90*k));}}
+  else if(t<1300){core(34*(1-(t-700)/600),1-(t-700)/600);}
+  var R0=0;
+  for(var j=0;j<RINGS.length;j++){var d=RINGS[j],p=cl((t-d[0])/d[1]);if(p>0&&p<1){var R=Rmax*d[2]*eo(p),th=(48*(1-p)+8)*(j?.6:1);if(j===0)R0=R;ring(R,th,d[3]*(1-p*.7));
+    if(j===0){ctx.globalAlpha=(1-p)*.9;for(var n=0,m=mobile?10:18;n<m;n++){var an=rnd(0,6.28),r=R-rnd(0,th);bolt(cx+Math.cos(an)*r,cy+Math.sin(an)*r,an+rnd(-.5,.5),rnd(30,110));}}}
+    if(j===0&&p>=1)R0=Rmax*2;}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  return R0;
+}
+function step(dt,t){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  var R0=mode==='intro'?drawFx(t,dt):0;
+  ctx.globalCompositeOperation='lighter';
+  for(var i=P.length-1;i>=0;i--){var p=P[i];p.l-=dt;if(p.l<=0||p.y<-40||p.y>H+40||p.x<-40||p.x>W+40){P[i]=P[P.length-1];P.pop();continue;}
+    p.vy+=p.g*dt;p.vx*=1-.9*dt;p.vy*=1-.3*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+    ctx.globalAlpha=Math.min(1,p.l/p.m*2.2)*.92;var c=Math.cos(p.r),s=Math.sin(p.r);
+    ctx.setTransform(dpr*c,dpr*s,-dpr*s,dpr*c,p.x*dpr,p.y*dpr);ctx.drawImage(spr[p.c][p.t],-p.s/2,-p.s/2,p.s,p.s);}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.setTransform(dpr,0,0,dpr,0,0);
+  return R0;
+}
+function introTick(t,R0){
+  if(!det&&t>=700){det=true;for(var i=0,n=mobile?80:150;i<n;i++){var a=rnd(0,6.28),v=rnd(250,950);add(cx,cy,Math.cos(a)*v,Math.sin(a)*v,rnd(8,22),rnd(1,2.2),Math.random()<.2?1:0,0);}}
+  flash.style.opacity=(t>=700&&t<1100)?(.35*(1-(t-700)/400)).toFixed(3):0;
+  var im=(t>=700&&t<1300)?Math.pow(1-(t-700)/600,2):0;stage.style.transform=im?'scale('+(1+.035*im).toFixed(4)+')':'';
+  scene.style.setProperty('--r',(R0>0?R0*.97:0)+'px');
+  scene.style.setProperty('--en',eo(cl((t-900)/1400)).toFixed(4));
+  if(t>2400&&!stage.classList.contains('in'))stage.classList.add('in');
+  if(t>=2700)finish();
+}
+function finish(){
+  if(mode!=='intro')return;
+  mode='ambient';stage.classList.remove('emp');stage.classList.add('in');stage.style.transform='';flash.style.opacity=0;
+  scene.style.setProperty('--en',1);body.classList.remove('lock');skip.hidden=true;cap=Math.min(cap,capA);
+}
+function tilt(now){
+  if(now-lastPtr>2000){trx=Math.sin(now*.0007)*5;tryy=Math.sin(now*.0005)*11;}
+  rx+=(trx-rx)*.1;ry+=(tryy-ry)*.1;
+  scene.style.setProperty('--rx',rx.toFixed(2));scene.style.setProperty('--ry',ry.toFixed(2));
+  scene.style.setProperty('--gx',(50+ry*2.6).toFixed(1));scene.style.setProperty('--gy',(50-rx*3.2).toFixed(1));
+}
+function frame(now){
+  var dt=Math.min(.05,(now-last)/1000);last=now;ft=ft*.9+dt*1000*.1;
+  if(ft>28&&cap>40&&now-lastAdapt>1000){cap=Math.max(40,Math.floor(cap*.8));lastAdapt=now;}
+  tilt(now);
+  var t=now-t0;
+  if(mode==='ambient'){amb+=dt*(mobile?5:10);while(amb>=1){amb--;add(rnd(0,W),H+10,rnd(-12,12),-rnd(35,100),rnd(6,16),rnd(5,9),Math.random()<.08?1:0,-2);}}
+  var R0=step(dt,t);
+  if(mode==='intro')introTick(t,R0);
+  requestAnimationFrame(frame);
+}
+function start(){
+  P.length=0;det=false;amb=0;cap=capI;size();
+  stage.classList.add('emp');stage.classList.remove('in');body.classList.add('lock');skip.hidden=false;
+  scene.style.setProperty('--en',0);scene.style.setProperty('--r','0px');
+  mode='intro';t0=performance.now();
+}
+function staticView(){stage.classList.remove('emp');stage.classList.add('in');body.classList.remove('lock');skip.hidden=true;}
+
+// Generator QR asli (tanpa fallback acak) menggunakan js/vendor/qrcode.min.js
+function drawQR(text){
+  if(!window.qrcode)throw new Error('Pustaka QR offline (js/vendor/qrcode.min.js) belum termuat.');
+  var c=$('#qr'),g=c.getContext('2d');
+  var q=qrcode(0,'M');
+  q.addData(text);
+  q.make();
+  var n=q.getModuleCount();
+  var Q=4,cell=Math.max(2,Math.floor(300/(n+2*Q))),sz=cell*(n+2*Q);
+  c.width=c.height=sz;
+  g.fillStyle='#f6f2ef';g.fillRect(0,0,sz,sz);
+  g.fillStyle='#0a0a0a';
+  for(var r=0;r<n;r++){
+    for(var k=0;k<n;k++){
+      if(q.isDark(r,k))g.fillRect((k+Q)*cell,(r+Q)*cell,cell,cell);
+    }
+  }
+}
+
+function hideAllViews(){
+  loadingPanel.hidden=true;
+  lookupPanel.hidden=true;
+  statusPanel.hidden=true;
+  scene.hidden=true;
+  ticketCap.hidden=true;
+  ticketFoot.hidden=true;
+  skip.hidden=true;
+  body.classList.remove('lock');
+  stage.classList.remove('emp');
+}
+
+function showLookup(prefill){
+  hideAllViews();
+  mode='idle';
+  try{
+    var saved=localStorage.getItem('kabisa_last_ticket_id');
+    lookupInput.value=prefill||saved||'';
+  }catch(_e){
+    lookupInput.value=prefill||'';
+  }
+  lookupPanel.hidden=false;
+}
+
+function showStatusPanel(opts){
+  hideAllViews();
+  mode='idle';
+  statusBadge.className='badge '+opts.badgeClass;
+  statusBadge.textContent=opts.badgeText;
+  statusTitle.textContent=opts.title;
+  statusMessage.textContent=opts.message;
+
+  statusMeta.innerHTML='';
+  if(opts.meta&&opts.meta.length){
+    opts.meta.forEach(function(item){
+      var row=document.createElement('div');
+      var k=document.createElement('span');
+      var v=document.createElement('strong');
+      k.textContent=item[0];
+      v.textContent=item[1];
+      row.appendChild(k);
+      row.appendChild(v);
+      statusMeta.appendChild(row);
+    });
+    statusMeta.hidden=false;
+  }else{
+    statusMeta.hidden=true;
+  }
+
+  refreshStatusBtn.hidden=!opts.allowRefresh;
+  statusActionLink.hidden=!opts.allowRebuy;
+  statusPanel.hidden=false;
+}
+
+function revealValidTicket(uuid,data){
+  hideAllViews();
+  var cleanUuid=String(uuid||'').trim().toLowerCase();
+  if(!Logic.shouldShowTicketQr(data.status)||!Logic.isValidUuid(cleanUuid)){
+    showStatusPanel({
+      badgeClass:'badge--neutral',
+      badgeText:'TIDAK VALID',
+      title:'Data Tiket Tidak Valid',
+      message:'QR Code hanya ditampilkan untuk tiket berstatus VALID dengan UUID sah.'
+    });
+    return;
+  }
+
+  try{localStorage.setItem('kabisa_last_ticket_id',cleanUuid);}catch(_e){}
+
+  $('#ticketName').textContent=data.nama||'Pengunjung';
+  $('#ticketQty').textContent=(Number(data.jumlah)||1)+' tiket';
+  $('#code').textContent=Logic.formatTicketCode(cleanUuid);
+
+  try{
+    drawQR(cleanUuid); // QR berisi UUID polos huruf kecil
+  }catch(err){
+    showStatusPanel({
+      badgeClass:'badge--rejected',
+      badgeText:'ERROR QR',
+      title:'Gagal Membuat QR Code',
+      message:err.message||'Pastikan file js/vendor/qrcode.min.js tersedia.'
+    });
+    return;
+  }
+
+  scene.hidden=false;
+  ticketCap.hidden=false;
+  ticketFoot.hidden=false;
+  size();
+
+  if(reduce){
+    staticView();
+    scene.style.setProperty('--gx',38);
+    scene.style.setProperty('--gy',28);
+  }else{
+    try{
+      start();
+      if(!rafStarted){
+        rafStarted=true;
+        requestAnimationFrame(function(n){last=n;requestAnimationFrame(frame);});
+      }
+    }catch(_e){
+      staticView();
+    }
+    setTimeout(function(){if(mode==='intro')finish();},6000);
+  }
+}
+
+async function fetchTicketStatus(id){
+  currentId=Logic.extractTicketId(id);
+  if(!Logic.isValidUuid(currentId)){
+    showStatusPanel({
+      badgeClass:'badge--neutral',
+      badgeText:'KODE TIDAK VALID',
+      title:'Format Kode Tiket Salah',
+      message:'Pastikan Anda memasukkan Kode Tiket (UUID) atau link tiket yang benar.'
+    });
+    return;
+  }
+
+  if(typeof API_URL!=='string'||API_URL.trim()===''){
+    showStatusPanel({
+      badgeClass:'badge--neutral',
+      badgeText:'BELUM TERHUBUNG',
+      title:'API_URL Belum Diisi',
+      message:'Isi API_URL pada js/config.js dengan URL Web App Google Apps Script Anda.'
+    });
+    return;
+  }
+
+  hideAllViews();
+  loadingPanel.hidden=false;
+
+  var controller=new AbortController();
+  var timer=setTimeout(function(){controller.abort();},10000);
+
+  try{
+    var sep=API_URL.indexOf('?')!==-1?'&':'?';
+    var url=API_URL.trim()+sep+'action=ticket&id='+encodeURIComponent(currentId);
+    var res=await fetch(url,{method:'GET',signal:controller.signal});
+    if(!res.ok)throw new Error('Server mengembalikan status '+res.status);
+    var data=await res.json();
+    if(!data||!data.ok)throw new Error((data&&data.error)||'Gagal memeriksa tiket.');
+
+    var st=String(data.status||'NOT_FOUND').toUpperCase();
+
+    if(st==='VALID'){
+      revealValidTicket(data.uuid||currentId,data);
+      return;
+    }
+
+    if(st==='PENDING'){
+      showStatusPanel({
+        badgeClass:'badge--pending',
+        badgeText:'PENDING',
+        title:'Menunggu Verifikasi Panitia',
+        message:'Pemesanan Anda sudah masuk ke sistem. QR Code akan muncul otomatis setelah panitia memverifikasi bukti pembayaran dan mengubah status menjadi VALID.',
+        meta:[
+          ['Kode Tiket',Logic.formatTicketCode(currentId)],
+          ['Total Bayar',Logic.formatRupiah(data.totalBayar)],
+          ['Status','PENDING']
+        ],
+        allowRefresh:true
+      });
+      return;
+    }
+
+    if(st==='REJECTED'){
+      var meta=[['Kode Tiket',Logic.formatTicketCode(currentId)],['Status','DITOLAK (REJECTED)']];
+      if(data.catatan)meta.push(['Catatan Panitia',String(data.catatan)]);
+      showStatusPanel({
+        badgeClass:'badge--rejected',
+        badgeText:'REJECTED',
+        title:'Pemesanan Ditolak',
+        message:'Mohon maaf, verifikasi pembayaran tidak disetujui panitia. Silakan periksa catatan di bawah atau lakukan pemesanan ulang.',
+        meta:meta,
+        allowRebuy:true
+      });
+      return;
+    }
+
+    showStatusPanel({
+      badgeClass:'badge--neutral',
+      badgeText:'NOT FOUND',
+      title:'Tiket Tidak Ditemukan',
+      message:'Kode tiket tersebut belum terdaftar di Google Sheet panitia. Periksa kembali link atau UUID Anda.',
+      meta:[['Kode Dicek',currentId]]
+    });
+  }catch(err){
+    showStatusPanel({
+      badgeClass:'badge--neutral',
+      badgeText:'GANGGUAN KONEKSI',
+      title:'Gagal Memeriksa Tiket',
+      message:err.name==='AbortError'?'Koneksi ke server melebihi batas waktu. Coba lagi.':(err.message||'Tidak dapat menghubungi server.'),
+      allowRefresh:true
+    });
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+stage.addEventListener('pointermove',function(e){if(scene.hidden)return;var r=stage.getBoundingClientRect();tryy=((e.clientX-r.left)/r.width-.5)*2*20;trx=-((e.clientY-r.top)/r.height-.5)*2*15;lastPtr=performance.now();});
+stage.addEventListener('pointerleave',function(){lastPtr=-1e9;});
+addEventListener('resize',size);
+skip.addEventListener('click',finish);
+$('#replay').addEventListener('click',function(){if(!reduce&&!scene.hidden){window.scrollTo(0,0);start();}});
+refreshStatusBtn.addEventListener('click',function(){if(currentId)fetchTicketStatus(currentId);});
+openLookupBtn.addEventListener('click',function(){showLookup(currentId);});
+checkOtherBtn.addEventListener('click',function(){showLookup(currentId);});
+
+lookupForm.addEventListener('submit',function(e){
+  e.preventDefault();
+  var extracted=Logic.extractTicketId(lookupInput.value);
+  if(!extracted)return;
+  var nextUrl=window.location.pathname+'?id='+encodeURIComponent(extracted);
+  try{window.history.pushState({id:extracted},'',nextUrl);}catch(_e){}
+  fetchTicketStatus(extracted);
+});
+
+window.addEventListener('popstate',function(){
+  var q=new URLSearchParams(window.location.search).get('id');
+  if(q)fetchTicketStatus(q);
+  else showLookup('');
+});
+
+var initialId=new URLSearchParams(window.location.search).get('id');
+if(initialId){
+  fetchTicketStatus(initialId);
+}else{
+  showLookup('');
+}
+})();
+</script>
+</body>
+</html>
