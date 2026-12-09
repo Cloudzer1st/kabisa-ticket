@@ -9,7 +9,7 @@
 
   function formatRupiah(nominal) {
     const num = Number(nominal);
-    if (!Number.isFinite(num) || num <= 0) return "GRATIS";
+    if (!Number.isFinite(num) || num <= 0) return "--";
     const rounded = Math.round(num);
     return "Rp " + String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }

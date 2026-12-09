@@ -1,4 +1,7 @@
 apps-script/
 tests/
 docs/
+.claude/
+CLAUDE.md
+antislop.md
 .git

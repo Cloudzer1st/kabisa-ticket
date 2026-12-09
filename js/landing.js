@@ -266,11 +266,11 @@
 
       if (elInfoPriceSub) {
         if (!Number.isFinite(priceNum) || priceNum <= 0) {
-          elInfoPriceSub.textContent = "Gratis — verifikasi manual panitia";
+          elInfoPriceSub.textContent = "GRATIS — verifikasi manual panitia";
         } else if (parseBoolean(s.kode_unik_aktif, false)) {
           elInfoPriceSub.textContent = "Transfer manual + kode unik otomatis";
         } else {
-          elInfoPriceSub.textContent = "Transfer manual & unggah bukti bayar";
+          elInfoPriceSub.textContent = "Transfer & unggah bukti bayar";
         }
       }
     }
