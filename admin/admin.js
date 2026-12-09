@@ -30,6 +30,13 @@
   const elOrdersCountInfo = document.getElementById("ordersCountInfo");
   const elOrdersList = document.getElementById("ordersList");
 
+  const elBulkActionBar = document.getElementById("bulkActionBar");
+  const elSelectAllOrders = document.getElementById("selectAllOrders");
+  const elSelectedCount = document.getElementById("selectedCount");
+  const elClearSelectionBtn = document.getElementById("clearSelectionBtn");
+  const elBulkValidBtn = document.getElementById("bulkValidBtn");
+  const elBulkDeleteBtn = document.getElementById("bulkDeleteBtn");
+
   const elRefreshStatsBtn = document.getElementById("refreshStatsBtn");
   const elStatsGrid = document.getElementById("statsGrid");
   const elWindowStatsList = document.getElementById("windowStatsList");
@@ -59,7 +66,8 @@
     meta: {},
     statusFilter: "ALL",
     searchQuery: "",
-    toastTimer: null
+    toastTimer: null,
+    selectedUuids: new Set()
   };
 
   function showToast(msg, isError) {
@@ -117,10 +125,30 @@
     }
   }
 
+function updateBulkBar(filteredList) {
+    const visible = Array.isArray(filteredList) ? filteredList : [];
+    elBulkActionBar.classList.toggle("is-hidden", visible.length === 0);
+
+    const selectedTotal = state.selectedUuids.size;
+    elSelectedCount.textContent = String(selectedTotal);
+    elBulkValidBtn.disabled = selectedTotal === 0;
+    elBulkDeleteBtn.disabled = selectedTotal === 0;
+
+    if (visible.length > 0) {
+      const allChecked = visible.every(function (item) {
+        return state.selectedUuids.has(item.uuid);
+      });
+      elSelectAllOrders.checked = allChecked;
+    } else {
+      elSelectAllOrders.checked = false;
+    }
+  }
+
   function renderOrders() {
     const filtered = Logic.filterOrders(state.pembelian, state.statusFilter, state.searchQuery);
     elOrdersCountInfo.textContent =
       "Menampilkan " + filtered.length + " dari " + state.pembelian.length + " transaksi.";
+      updateBulkBar(filtered);
 
     elOrdersList.innerHTML = "";
 
@@ -158,11 +186,28 @@
       titleWrap.appendChild(h3);
       titleWrap.appendChild(code);
 
+      const leftWrap = document.createElement("div");
+      leftWrap.className = "order-card__left";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "order-card__checkbox";
+      checkbox.setAttribute("aria-label", "Pilih " + (order.nama || order.uuid));
+      checkbox.checked = state.selectedUuids.has(order.uuid);
+      checkbox.addEventListener("change", function () {
+        if (checkbox.checked) state.selectedUuids.add(order.uuid);
+        else state.selectedUuids.delete(order.uuid);
+        updateBulkBar(filtered);
+      });
+
+      leftWrap.appendChild(checkbox);
+      leftWrap.appendChild(titleWrap);
+
       const badge = document.createElement("span");
       badge.className = "order-status order-status--" + status;
       badge.textContent = status;
 
-      top.appendChild(titleWrap);
+      top.appendChild(leftWrap);
       top.appendChild(badge);
       card.appendChild(top);
 
@@ -287,6 +332,40 @@
 
       actions.appendChild(btnValid);
       actions.appendChild(btnReject);
+      const btnDelete = document.createElement("button");
+      btnDelete.type = "button";
+      btnDelete.className = "btn-act btn-act--delete";
+      btnDelete.textContent = "HAPUS";
+      btnDelete.addEventListener("click", async function () {
+        if (
+          !window.confirm(
+            "Hapus permanen data " +
+              (order.nama || order.uuid) +
+              " dari Google Sheet dan pindahkan foto bukti bayar di Google Drive ke Sampah?"
+          )
+        ) {
+          return;
+        }
+        btnValid.disabled = true;
+        btnReject.disabled = true;
+        btnDelete.disabled = true;
+        try {
+          await postAdmin("admin_save", {
+            type: "order_delete",
+            uuids: [order.uuid]
+          });
+          state.pembelian = state.pembelian.filter(function (item) {
+            return item.uuid !== order.uuid;
+          });
+          state.selectedUuids.delete(order.uuid);
+          renderOrders();
+          showToast("Data " + (order.nama || order.uuid) + " dan fotonya berhasil dihapus.", false);
+        } catch (err) {
+          showToast(err.message, true);
+          renderOrders();
+        }
+      });
+      actions.appendChild(btnDelete);
       card.appendChild(actions);
 
       elOrdersList.appendChild(card);
@@ -439,6 +518,7 @@
 
   async function loadDashboardData() {
     const data = await postAdmin("admin_get", {});
+    state.selectedUuids.clear();
     state.pembelian = data.pembelian || [];
     state.settings = data.settings || {};
     state.windows = data.windows || [];
@@ -539,6 +619,96 @@
   });
 
   elRefreshStatsBtn.addEventListener("click", loadStats);
+
+  elSelectAllOrders.addEventListener("change", function () {
+ const visible = Logic.filterOrders(state.pembelian, state.statusFilter, state.searchQuery);
+ if (elSelectAllOrders.checked) {
+   visible.forEach(function (item) {
+     state.selectedUuids.add(item.uuid);
+   });
+ } else {
+   visible.forEach(function (item) {
+     state.selectedUuids.delete(item.uuid);
+   });
+ }
+ renderOrders();
+});
+
+elClearSelectionBtn.addEventListener("click", function () {
+ state.selectedUuids.clear();
+ renderOrders();
+});
+
+elBulkValidBtn.addEventListener("click", async function () {
+ const uuids = Array.from(state.selectedUuids);
+ if (!uuids.length) return;
+ if (!window.confirm("Validkan " + uuids.length + " pembeli terpilih sekaligus?")) return;
+
+ const originBase =
+   window.location.origin && window.location.origin !== "null"
+     ? window.location.origin
+     : "";
+
+ elBulkValidBtn.disabled = true;
+ elBulkDeleteBtn.disabled = true;
+ try {
+   await postAdmin("admin_save", {
+     type: "order_batch_status",
+     uuids: uuids,
+     status: "VALID",
+     siteOrigin: originBase
+   });
+   const doneSet = new Set(uuids);
+   state.pembelian.forEach(function (item) {
+     if (doneSet.has(item.uuid)) item.status = "VALID";
+   });
+   state.selectedUuids.clear();
+   renderOrders();
+   showToast(uuids.length + " pesanan berhasil divalidasi menjadi VALID.", false);
+ } catch (err) {
+   showToast(err.message, true);
+   updateBulkBar(Logic.filterOrders(state.pembelian, state.statusFilter, state.searchQuery));
+ }
+});
+
+elBulkDeleteBtn.addEventListener("click", async function () {
+ const uuids = Array.from(state.selectedUuids);
+ if (!uuids.length) return;
+ if (
+   !window.confirm(
+     "Hapus " +
+       uuids.length +
+       " data pembeli terpilih dari Google Sheet beserta foto bukti bayarnya di Google Drive?"
+   )
+ ) {
+   return;
+ }
+
+ elBulkValidBtn.disabled = true;
+ elBulkDeleteBtn.disabled = true;
+ try {
+   const res = await postAdmin("admin_save", {
+     type: "order_delete",
+     uuids: uuids
+   });
+   const delSet = new Set(uuids);
+   state.pembelian = state.pembelian.filter(function (item) {
+     return !delSet.has(item.uuid);
+   });
+   state.selectedUuids.clear();
+   renderOrders();
+   showToast(
+     (res.deletedRows || uuids.length) +
+       " data dihapus (" +
+       (res.deletedFiles || 0) +
+       " foto dipindah ke Sampah Drive).",
+     false
+   );
+ } catch (err) {
+   showToast(err.message, true);
+   updateBulkBar(Logic.filterOrders(state.pembelian, state.statusFilter, state.searchQuery));
+ }
+});
 
   elSettingsForm.addEventListener("submit", async function (e) {
     e.preventDefault();

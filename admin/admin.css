@@ -272,8 +272,8 @@
 
 .order-card__actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .btn-act {
@@ -401,6 +401,62 @@
   font-size: 0.85rem;
   color: var(--white);
   word-break: break-all;
+}
+
+/* Seleksi Massal & Tombol Hapus */
+.bulk-bar {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(156, 224, 35, 0.35);
+  background: rgba(18, 20, 23, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bulk-bar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bulk-check-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.bulk-check-all input,
+.order-card__checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--neon);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bulk-bar__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.order-card__left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.btn-act--delete {
+  background: rgba(130, 18, 32, 0.45);
+  border: 1px solid rgba(255, 91, 110, 0.6);
+  color: #ffd5da;
 }
 
 @media (min-width: 560px) {

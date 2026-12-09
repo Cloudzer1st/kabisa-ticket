@@ -125,6 +125,23 @@
             </div>
 
             <p id="ordersCountInfo" class="admin-count-info">Memuat data...</p>
+            <div id="bulkActionBar" class="bulk-bar is-hidden">
+              <div class="bulk-bar__top">
+                <label class="bulk-check-all">
+                  <input type="checkbox" id="selectAllOrders" />
+                  <span>Pilih semua tampil (<strong id="selectedCount">0</strong> dipilih)</span>
+                </label>
+                <button type="button" id="clearSelectionBtn" class="btn-text-danger">Batal Pilih</button>
+              </div>
+              <div class="bulk-bar__actions">
+                <button type="button" id="bulkValidBtn" class="btn-act btn-act--valid" disabled>
+                  VALIDKAN TERPILIH
+                </button>
+                <button type="button" id="bulkDeleteBtn" class="btn-act btn-act--delete" disabled>
+                  HAPUS TERPILIH
+                </button>
+              </div>
+            </div>
             <div id="ordersList" class="orders-list"></div>
           </div>
 

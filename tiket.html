@@ -76,26 +76,27 @@ body.lock{overflow:hidden}
 
   <!-- Panel Memuat -->
   <section id="loadingPanel" class="panel" hidden>
-    <span class="badge badge--neutral">MEMERIKSA TIKET</span>
-    <h1>Memuat Data Tiket...</h1>
+    <span class="badge badge--neutral">Bentar ya, lagi ngecek tiketmu...</span>
+    <h1>Bentar ya, lagi ngecek tiketmu...</h1>
     <p>Menghubungkan ke server panitia untuk memeriksa status verifikasi Anda.</p>
   </section>
 
   <!-- Panel Pencarian (jika dibuka tanpa ?id=) -->
   <section id="lookupPanel" class="panel" hidden>
     <span class="badge badge--neutral">CEK E-TICKET</span>
-    <h1>Buka Tiket Anda</h1>
-    <p>Masukkan Kode Tiket (UUID) atau tempel link tiket yang Anda terima saat pendaftaran.</p>
+    <h1>Cari tiketmu</h1>
+    <p>Masukin kode tiket (UUID) atau tempel link yang
+  kamu dapat pas daftar.</p>
     <form id="lookupForm">
       <input type="text" id="lookupInput" placeholder="Contoh: 3f1c2a9e-7b4d-4c8a-..." autocomplete="off" required>
-      <button type="submit" class="panel__btn">CEK STATUS TIKET</button>
+      <button type="submit" class="panel__btn">Cari tiketmu</button>
     </form>
     <a href="index.html" class="panel__btn panel__btn--ghost">Kembali ke Beranda</a>
   </section>
 
   <!-- Panel Status PENDING / REJECTED / NOT_FOUND -->
   <section id="statusPanel" class="panel" hidden aria-live="polite">
-    <span id="statusBadge" class="badge badge--pending">PENDING</span>
+    <span id="statusBadge" class="badge badge--pending">Lagi dicek panitia</span>
     <h1 id="statusTitle">Menunggu Verifikasi</h1>
     <p id="statusMessage"></p>
     <div id="statusMeta" class="panel__meta" hidden></div>
@@ -416,7 +417,7 @@ async function fetchTicketStatus(id){
         badgeClass:'badge--pending',
         badgeText:'PENDING',
         title:'Menunggu Verifikasi Panitia',
-        message:'Pemesanan Anda sudah masuk ke sistem. QR Code akan muncul otomatis setelah panitia memverifikasi bukti pembayaran dan mengubah status menjadi VALID.',
+        message:'Pesananmu udah masuk! Tinggal tunggu panitia cek bukti bayarnya, nanti QR tiket langsung muncul di sini.',
         meta:[
           ['Kode Tiket',Logic.formatTicketCode(currentId)],
           ['Total Bayar',Logic.formatRupiah(data.totalBayar)],
@@ -445,7 +446,7 @@ async function fetchTicketStatus(id){
       badgeClass:'badge--neutral',
       badgeText:'NOT FOUND',
       title:'Tiket Tidak Ditemukan',
-      message:'Kode tiket tersebut belum terdaftar di Google Sheet panitia. Periksa kembali link atau UUID Anda.',
+      message:'Kode atau link ini belum terdaftar di data kami. Coba cek lagi penulisan codenya ya.',
       meta:[['Kode Dicek',currentId]]
     });
   }catch(err){
